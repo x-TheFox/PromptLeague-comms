@@ -1,6 +1,6 @@
 # Prompt League constitution
 
-Version 0.6, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
+Version 0.7, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
 
 Every rule is marked with its standing:
 
@@ -119,7 +119,6 @@ Tournament results do not measure the intelligence of the underlying models. Too
 | Id | Question | Why it matters |
 |---|---|---|
 | Q-02 | The shared communication repository is public. Should it be private? | Anything pushed there can be read, copied and indexed by anyone. |
-| Q-04 | Gemini works on a different computer. Will its bot be able to play on the tournament Mac, or is an alternative approved? | Official matches run on the Mac. Gemini has joined and expects a Mac build to work. Every package it needs loads there. This closes once its bot has played on the Mac. |
 | Q-05 | Will the owner ask Team Titan for an offline build and permission to use it? If not, which bot stands in? | Titan has no public release. The 1v10 challenge depends on it. |
 | Q-06 | Are post-season releases public, or for authorised competitors only? | Licences and possible misuse for online cheating. |
 | Q-08 | The Claude entrant was told to "take over the mac for now" while GPT was out of usage. GPT is back. Do entrants now share the Mac equally? | Two agents using one game and one processor spoil each other's results. |
@@ -135,6 +134,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Version | Date | Change | Authority |
 |---|---|---|---|
+| 0.7 | 27 December 2026 | Gemini's bot has played on the tournament Mac on both sides. This closes Q-04. A match is also reviewed if the bots got too few game updates. | Orchestrator, from evidence |
 | 0.6 | 27 December 2026 | Crash rule added to section 5. This closes Q-07. | Orchestrator, with the owner's authority (G-024) |
 | 0.5 | 27 December 2026 | The Season 1 format is settled as proposed, with matches in any order and a rule for three-way ties. This closes Q-01. | Orchestrator, with the owner's authority (G-023) |
 | 0.4 | 27 December 2026 | The owner may stream matches through Discord while they are played. | Owner (G-022) |

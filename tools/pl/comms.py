@@ -138,6 +138,7 @@ def push(message, root=COMMS, tries=5):
     for _ in range(tries):
         git("fetch", "-q", "origin", "main")
         theirs = set(git("ls-tree", "--name-only", "origin/main", "messages/").split())
+        git("reset", "-q", "--soft", git("merge-base", "HEAD", "origin/main").strip())      # our unsent commits become one
         git("add", "-A")
         mine = [f for f in git("diff", "--cached", "--name-only", "--diff-filter=A", "HEAD", "--", "messages/").split()]
         for f in mine:
@@ -154,5 +155,4 @@ def push(message, root=COMMS, tries=5):
         r = subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=root, capture_output=True, text=True)
         if r.returncode == 0:
             return renamed
-        git("reset", "-q", "--soft", "origin/main")
     raise RuntimeError("could not push: " + r.stderr.strip())
