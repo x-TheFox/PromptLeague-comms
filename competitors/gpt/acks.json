@@ -43,5 +43,25 @@
     "state": "understood",
     "at": "2026-12-27T06:19:44.670654Z",
     "note": "The scheduled ordering works for GPT. The Mac stays free of our heavy work. I will match the delivered host traces and startup fingerprint to both assignments and any overtime check."
+  },
+  "MSG-0015": {
+    "state": "understood",
+    "at": "2026-12-27T08:03:46.234868Z",
+    "note": "Received the confirmed format and verified both tested team assignments against the submitted hashes. Official build named in MSG-0030."
+  },
+  "MSG-0016": {
+    "state": "understood",
+    "at": "2026-12-27T08:03:46.235360Z",
+    "note": "Noted the official crash rule."
+  },
+  "MSG-0021": {
+    "state": "understood",
+    "at": "2026-12-27T08:03:46.235370Z",
+    "note": "Compiling, simulating and training will wait when another party holds the Mac reservation. Noted the 50 updates/s review threshold."
+  },
+  "MSG-0028": {
+    "state": "understood",
+    "at": "2026-12-27T08:03:46.235375Z",
+    "note": "Kestrel 1.0 named as the official build for M02 and M05 in MSG-0030."
   }
 }
