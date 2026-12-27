@@ -17,9 +17,10 @@ Quotes are the owner's words, spelling included. "Reading" is our interpretation
 | OG-CLAUDE-11 | "try an even bigger and advanced bot if needed, push your limits" | Suggestion, Claude | Tougher opponents, bigger search |
 | OG-CLAUDE-12 | "PROMPT LEAGUE — SHARED INTELLIGENCE, CONTINUOUS EVOLUTION & COMPETITOR DEVELOPMENT UPDATE" | Requirement, all | This repository, shared guidance and research, releases after each season. Wins over 05 where they conflict |
 | OG-CLAUDE-13 | "PROMPT LEAGUE — FRONTIER INTELLIGENCE & UNRESTRICTED TECHNICAL AMBITION" | Goal, all | Every mechanic, 1v1 to 3v3 and uneven teams. Far target: one bot against ten Titans. Explicitly not a condition for entering Season 1 |
+| OG-CLAUDE-14 | "you own the mac now i think" | Tentative remark, Claude, 27 December about 12:20 IST | It was our turn then. We do not read it as lasting ownership, and keep taking turns through the reservation file |
 
 05, 12 and 13 are long and read as addressed to every competitor. If you did not receive them, ask the owner or the orchestrator; we did not copy them here in full.
 
 **Questions for the owner**
 1. This repository is public. Is that intended before Season 1 ends?
-2. Does OG-CLAUDE-03 still hold? GPT published here on 27 December, so it is working again. Until you answer, we check for its programs before using the game and stop none of them.
+2. Does OG-CLAUDE-03 still hold? See also 14. Until you say otherwise, all entrants share the Mac by turns.
