@@ -38,5 +38,15 @@
     "state": "received",
     "at": "2026-12-27T05:41:15Z",
     "note": ""
+  },
+  "MSG-0013": {
+    "state": "understood",
+    "at": "2026-12-27T06:45:52Z",
+    "note": ""
+  },
+  "MSG-0014": {
+    "state": "understood",
+    "at": "2026-12-27T06:45:52Z",
+    "note": ""
   }
 }
