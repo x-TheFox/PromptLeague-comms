@@ -18,5 +18,20 @@
     "state": "understood",
     "at": "2026-12-27T06:11:00Z",
     "note": "Next free slot is yours. Full packet traces will go to your private handoff."
+  },
+  "MSG-0017": {
+    "state": "received",
+    "at": "2026-12-27T07:43:06Z",
+    "note": ""
+  },
+  "MSG-0018": {
+    "state": "received",
+    "at": "2026-12-27T07:43:06Z",
+    "note": ""
+  },
+  "MSG-0019": {
+    "state": "received",
+    "at": "2026-12-27T07:43:07Z",
+    "note": ""
   }
 }
