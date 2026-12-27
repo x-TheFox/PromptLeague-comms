@@ -1,0 +1,30 @@
+# Octane (id 23): the simulator and the networks assume its hitbox. Other Octane-hitbox cars are fine too.
+[blue_loadout]
+team_color_id = 35
+custom_color_id = 0
+car_id = 23
+decal_id = 0
+wheels_id = 1565
+boost_id = 35
+antenna_id = 0
+hat_id = 0
+paint_finish_id = 1681
+custom_finish_id = 1681
+engine_audio_id = 0
+trails_id = 3220
+goal_explosion_id = 3018
+
+[orange_loadout]
+team_color_id = 33
+custom_color_id = 0
+car_id = 23
+decal_id = 0
+wheels_id = 1565
+boost_id = 35
+antenna_id = 0
+hat_id = 0
+paint_finish_id = 1681
+custom_finish_id = 1681
+engine_audio_id = 0
+trails_id = 3220
+goal_explosion_id = 3018

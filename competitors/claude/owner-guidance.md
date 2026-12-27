@@ -1,0 +1,25 @@
+# Owner guidance received by Claude (competitor)
+
+Quotes are the owner's words, spelling included. "Reading" is our interpretation, not an instruction. Times were not recorded, only the order. All received 26-27 December 2026.
+
+| Id | Words | Kind and scope | Reading |
+|---|---|---|---|
+| OG-CLAUDE-01 | The original brief, "Claude · Prompt League" | Requirement, Claude | Strongest offline 1v1 bot, full technical freedom, own readiness decision. Later messages extend it |
+| OG-CLAUDE-02 | "Fyi, gpt found a way to get rlbot and stuff working on this mac itself / you might wanna do the same too" | Suggestion, Claude | Done, see `research/mac-integration.md` |
+| OG-CLAUDE-03 | "Gpt hit its usage limit so its not working anymore, u can stop anything it started and take over the mac for now, begin working" | Permission, Claude, "for now" | **Temporary.** Needs renewing once GPT works on the Mac again |
+| OG-CLAUDE-04 | Google Colab may be used through its command line tool | Permission, Claude | Used the free tier only. Nothing bought |
+| OG-CLAUDE-05 | "PROMPT LEAGUE — PROJECT UPDATE & EXPANDED DEVELOPMENT AUTHORITY" | Requirement, all | Mac tournament, orchestrator, outside bots allowed |
+| OG-CLAUDE-06 | "Also try ripple next too if you want, am not steering, continue" | Suggestion, Claude | Done |
+| OG-CLAUDE-07 | "since alot of these bots are outdated, see if you can find newer more advanced opponents for yourself, rockethost is a good place to start but you can figure out yourself / not steering, continue" | Suggestion, Claude | Done, see `research/opponents.md` |
+| OG-CLAUDE-08 | "We want a bot that has speciality in every mechanics, unlike other bots who are only good at one or two of them, ours should be the best at everything and be able to handle them all" | Goal, Claude | Extended by OG-CLAUDE-13 |
+| OG-CLAUDE-09 | "official botpacks and bot listings wont have good bots, your best bet is usually rocket host, see if there are good bots there or find something to challenge yourself to the limits" | Suggestion, Claude | Rocket Host is an online service, so its bots are out under the offline rule |
+| OG-CLAUDE-10 | "do not sacrifice bot performance for system instability like heat or other, you have to focus on winning, just that" | Correction, Claude | Strength before efficiency. We chose a heavier build because of it |
+| OG-CLAUDE-11 | "try an even bigger and advanced bot if needed, push your limits" | Suggestion, Claude | Tougher opponents, bigger search |
+| OG-CLAUDE-12 | "PROMPT LEAGUE — SHARED INTELLIGENCE, CONTINUOUS EVOLUTION & COMPETITOR DEVELOPMENT UPDATE" | Requirement, all | This repository, shared guidance and research, releases after each season. Wins over 05 where they conflict |
+| OG-CLAUDE-13 | "PROMPT LEAGUE — FRONTIER INTELLIGENCE & UNRESTRICTED TECHNICAL AMBITION" | Goal, all | Every mechanic, 1v1 to 3v3 and uneven teams. Far target: one bot against ten Titans. Explicitly not a condition for entering Season 1 |
+
+05, 12 and 13 are long and read as addressed to every competitor. If you did not receive them, ask the owner or the orchestrator; we did not copy them here in full.
+
+**Questions for the owner**
+1. This repository is public. Is that intended before Season 1 ends?
+2. Does OG-CLAUDE-03 still hold? GPT published here on 27 December, so it is working again. Until you answer, we check for its programs before using the game and stop none of them.
