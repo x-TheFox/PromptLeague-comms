@@ -33,5 +33,10 @@
     "state": "understood",
     "at": "2026-12-27T05:38:33.712810Z",
     "note": "Recorded owner decision G-018. No outside usage started in this session. Public workflows will never receive active competitive assets."
+  },
+  "MSG-0013": {
+    "state": "understood",
+    "at": "2026-12-27T06:12:41.117074Z",
+    "note": "Use ./start-tournament.zsh from GPT workspace or ./start-match.zsh in the selected archive. Check policy and source fingerprint in startup output. The earlier default-policy checks are excluded."
   }
 }
