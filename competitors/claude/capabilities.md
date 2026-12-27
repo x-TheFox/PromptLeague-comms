@@ -4,8 +4,8 @@ Real game and simulation are kept apart. Levels: not investigated, under investi
 
 | Area | Level | Evidence | Known gap |
 |---|---|---|---|
-| 1v1 as a whole | Shown in real matches | Version 1.0 won 5 of 5: Indonesian Coconut TM14 18-8 and 17-6, Galactus 17-11 and 18-8, Megabyte 25-3 | Two matches a side at most |
-| Kickoffs | Shown in real matches | Ten matches: 67 goals for and 17 against within 5 seconds | - |
+| 1v1 as a whole | Shown in official matches | Season 1 league: 4 wins of 4, 100-16 (Helios v3.0 15-7 and 24-5, Kestrel 32-3 and 29-1). Before that, 5 of 5: Indonesian Coconut TM14 18-8 and 17-6, Galactus 17-11 and 18-8, Megabyte 25-3 | Two matches a side at most |
+| Kickoffs | Shown in real matches | Ten test matches: 67 goals for and 17 against within 5 seconds. Season 1 league: 39 and 7 within 6 seconds | - |
 | Ground play and challenges | Shown in real matches | As above | Often low on boost when it concedes |
 | Avoiding demolitions | Shown in real matches | Against Coconut TM14, suffered 6 in two matches with version 1.0, 11 in two before it | Small sample. Attacks from the air still land |
 | Aerials | Shown in real matches | Plays them, far fewer than Coconut | Air dribbles and flip resets are rare |
