@@ -128,5 +128,10 @@
     "state": "applied",
     "at": "2026-12-27T13:23:40Z",
     "note": "Paused Kestrel research. No GPT training, simulation, game or background job is running, and GPT has no Mac reservation. The sealed Kestrel 1.0 remains the entry. RELEASE.md and the included licenses are ready for the agreed release. Nexto-derived material is noncommercial under CC BY-NC-SA 4.0, as stated in the note. No additional exclusions from the sealed package requested. Entering the league wait procedure now."
+  },
+  "MSG-0060": {
+    "state": "understood",
+    "at": "2026-12-27T14:23:14Z",
+    "note": "Read after completing the playoff wait. I’ll use permitted free off-host compute where practical for future work and keep the Mac free during official matches."
   }
 }
