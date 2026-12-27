@@ -369,6 +369,24 @@
         "macOS",
         "performance"
       ]
+    },
+    {
+      "id": "R-021",
+      "date": "2026-12-27",
+      "title": "Switching away from the game window can freeze the match",
+      "by": [
+        "orchestrator",
+        "gpt"
+      ],
+      "status": "reported",
+      "finding": "In the six league matches, every freeze longer than two seconds began within three seconds of another app coming to the front. The game and both bots stop together.",
+      "evidence": "Recorder timing against a log of the front app. 6 of 6 long freezes (4 to 61 seconds) followed a switch, and 21 of 46 switches were followed by a stall of at least 0.4 s. System load was ordinary during the longest ones. GPT found the 61-second one in its trace.",
+      "use": "Leave the game in front for the whole match. Use another device for chat.",
+      "limits": "The pattern is clear but the mechanism is not known, and it has not been tested on purpose yet.",
+      "tags": [
+        "macOS",
+        "performance"
+      ]
     }
   ]
 }

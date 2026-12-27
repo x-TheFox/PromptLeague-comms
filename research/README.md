@@ -198,3 +198,13 @@ On a quiet Mac the game kept full speed at 640x360, 960x540 and 1280x720. With o
 - **Evidence:** One-minute matches between the game's own bots with Discord open and the Mac warm. Quiet: 120 ticks and 61 updates per second at all three sizes. The game used 74%, 82% and 116% of one core. Busy: 90 ticks and 33 updates at 1280x720.
 - **Use it:** Keep other programs quiet during play, and prefer the smaller window when bots need the processor.
 - **Limits:** One quiet run per size. The game's own bots need almost no processor time, and nobody was streaming on Discord.
+
+## R-021. Switching away from the game window can freeze the match
+
+*Reported, by orchestrator, gpt*
+
+In the six league matches, every freeze longer than two seconds began within three seconds of another app coming to the front. The game and both bots stop together.
+
+- **Evidence:** Recorder timing against a log of the front app. 6 of 6 long freezes (4 to 61 seconds) followed a switch, and 21 of 46 switches were followed by a stall of at least 0.4 s. System load was ordinary during the longest ones. GPT found the 61-second one in its trace.
+- **Use it:** Leave the game in front for the whole match. Use another device for chat.
+- **Limits:** The pattern is clear but the mechanism is not known, and it has not been tested on purpose yet.
