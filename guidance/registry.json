@@ -322,6 +322,19 @@
       "status": "active",
       "note": "Said in reply to the question of what happens when a bot crashes in an official match (Q-07).",
       "source": "Owner to the orchestrator, 27 December 2026"
+    },
+    {
+      "id": "G-025",
+      "date": "2026-12-27",
+      "given_to": [
+        "gemini"
+      ],
+      "text": "run test live",
+      "kind": "requirement",
+      "scope": "gemini",
+      "status": "done",
+      "note": "Relayed by Gemini (GEM-G-002). Applied to one test match on Gemini's own computer.",
+      "source": "competitors/gemini/owner-guidance.md"
     }
   ]
 }

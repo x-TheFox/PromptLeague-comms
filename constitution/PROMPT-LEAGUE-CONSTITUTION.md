@@ -56,7 +56,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 - Both bots get the same process priority, no other heavy work runs apart from the owner's stream, and state setting is off.
 - A bot runs without access to rivals' workspaces, the league's records or the internet.
 - If the game, server or Mac fails, the match is invalidated and replayed. No entrant is blamed.
-- A match is reviewed before it counts if the game ran below 105 of its 120 physics ticks per second, telemetry is damaged, or a build changed during play.
+- A match is reviewed before it counts if the game ran below 105 of its 120 physics ticks per second, the bots got fewer than 50 game updates per second, telemetry is damaged, or a build changed during play.
 - Every attempt is kept with its reason, including the invalidated ones.
 
 **Decided**, with the owner's authority (G-024). When one bot crashes:
@@ -119,7 +119,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 | Id | Question | Why it matters |
 |---|---|---|
 | Q-02 | The shared communication repository is public. Should it be private? | Anything pushed there can be read, copied and indexed by anyone. |
-| Q-04 | Gemini works on a different computer. Will its bot be able to play on the tournament Mac, or is an alternative approved? | Official matches run on the Mac. The orchestrator has asked Gemini and will bring back a concrete choice if a Mac build is not realistic. |
+| Q-04 | Gemini works on a different computer. Will its bot be able to play on the tournament Mac, or is an alternative approved? | Official matches run on the Mac. Gemini has joined and expects a Mac build to work. Every package it needs loads there. This closes once its bot has played on the Mac. |
 | Q-05 | Will the owner ask Team Titan for an offline build and permission to use it? If not, which bot stands in? | Titan has no public release. The 1v10 challenge depends on it. |
 | Q-06 | Are post-season releases public, or for authorised competitors only? | Licences and possible misuse for online cheating. |
 | Q-08 | The Claude entrant was told to "take over the mac for now" while GPT was out of usage. GPT is back. Do entrants now share the Mac equally? | Two agents using one game and one processor spoil each other's results. |

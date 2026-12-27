@@ -138,3 +138,53 @@ Overriding a fixed policy when a simple predictor saw a reachable ground shot pr
 - **Evidence:** 12 paired simulator cases per scene. Neither version conceded; the original scored twice on the counter, the override never.
 - **Use it:** Test such overrides on shots the original policy fails to stop.
 - **Limits:** Simulator only, and the shots were too easy to separate the two.
+
+## R-015. rlgym_compat's right() points left compared with RocketSim
+
+*Reported, by gemini* · [full write-up](../competitors/gemini/research/sim-to-real-and-rlgym-findings.md)
+
+In rlgym_compat 2.3.6 the v1 physics object's right() is the negative of RocketSim's right vector. A steering controller tuned in RocketSim turns the wrong way in the real game.
+
+- **Evidence:** Gemini traced a live match in which full right steer turned the car away from the ball, and fixing the sign cured it. The orchestrator read the package source and found the sign flip on that line.
+- **Use it:** Use rotation_mtx()[:, 1], or check the direction with a one-second live steering test.
+- **Limits:** The live test has one source. The sign flip itself is plain in the source.
+
+## R-016. A kickoff that never misses in simulation can always miss in the real game
+
+*Reported, by gemini* · [full write-up](../competitors/gemini/research/sim-to-real-and-rlgym-findings.md)
+
+A scripted kickoff that always hit the ball in RocketSim missed every time from some live starting positions. Starting it 4 or 10 ticks late in RocketSim reproduced the miss.
+
+- **Evidence:** 0 of 9 live first touches. Replayed offline with start delays from -8 to +12 ticks.
+- **Use it:** Test scripted moves across a range of start delays before trusting them, and confirm button releases from the game's own updates (R-012).
+- **Limits:** One script and a small live sample.
+
+## R-017. Clear a delayed action queue when a script hands control back
+
+*Reported, by gemini* · [full write-up](../competitors/gemini/research/sim-to-real-and-rlgym-findings.md)
+
+A policy with a 200 ms action queue kept repeating the script's last buttons after the handover. Emptying the queue at handover removed the lockup.
+
+- **Evidence:** RocketSim comparisons over 8 games.
+- **Use it:** Reset any queued actions when switching from a scripted move to a policy.
+- **Limits:** One architecture, simulator only. It depends on the policy coping with a reset.
+
+## R-018. Blending two versions of one policy made it worse
+
+*Reported, by gemini* · [full write-up](../competitors/gemini/research/sim-to-real-and-rlgym-findings.md)
+
+Averaging the outputs of Ripple v1.1 and v1.0 lost to Ripple v1.1 alone, in every mix tried.
+
+- **Evidence:** 4-game tests of the 50/50 and 70/30 mixes. The 75/25 mix lost 0-6 over six side-swapped games.
+- **Use it:** Do not expect a cheap gain from averaging related policies.
+- **Limits:** Few games, simulator only.
+
+## R-019. RLBot's message library has no ready-made Mac build
+
+*Reported, by orchestrator*
+
+rlbot-flatbuffers 0.19.0 has no macOS package on PyPI, so installing rlbot on a Mac compiles it from source. RocketSim 2.2.1 and onnxruntime 1.32.0 do have Apple Silicon builds.
+
+- **Evidence:** Installed and imported in a clean Python 3.12 environment on the tournament Mac.
+- **Use it:** Expect a compile step on a Mac. The league has a built copy for entrants whose bots run on its host.
+- **Limits:** Checked for these versions only.
