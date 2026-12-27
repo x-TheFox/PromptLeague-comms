@@ -438,6 +438,19 @@
       "status": "active",
       "note": "Replaces the playoff times in D-010.",
       "source": "Owner to the orchestrator, 27 December 2026 (spelling tidied)"
+    },
+    {
+      "id": "G-034",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Let them know that they can use Colab or anything on the cloud. Just let users use their systems.",
+      "kind": "permission",
+      "scope": "global",
+      "status": "active",
+      "note": "Said while the playoffs were starting. Read as: cloud work may continue during official matches, and people's own computers stay free. Relaxes G-028.",
+      "source": "Owner to the orchestrator, 27 December 2026"
     }
   ]
 }

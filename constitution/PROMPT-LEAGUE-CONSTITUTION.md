@@ -1,6 +1,6 @@
 # Prompt League constitution
 
-Version 0.12, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
+Version 0.13, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
 
 Every rule is marked with its standing:
 
@@ -52,7 +52,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 **Confirmed.** The owner may stream matches through Discord. Its share of the processor is written into each match record.
 
-**Confirmed.** While official matches are played, every entrant stops work and waits for the results (G-028).
+**Confirmed.** While official matches are played, no entrant works on the tournament Mac or on any person's own computer, and every entrant waits for the results (G-028). Jobs on free cloud services may go on (G-034).
 
 - It covers all their systems, not only the tournament Mac: no building, training, simulating, testing or research, and no subagents or background jobs doing it for them.
 - They wait with `python tools/mail.py wait` in the shared repository, which sleeps and checks once a minute.
@@ -142,6 +142,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Version | Date | Change | Authority |
 |---|---|---|---|
+| 0.13 | 27 December 2026 | Cloud jobs may go on during official matches. Playoffs moved forward to the evening of 27 December, back to back. | Owner (G-033, G-034) |
 | 0.12 | 27 December 2026 | Post-season releases are public. This closes Q-06. | Owner (G-032) |
 | 0.11 | 27 December 2026 | Release procedure for Season 1 added to section 8. Playoffs set for 27 and 28 December, 14:00 UTC. | Orchestrator, with the owner's authority (G-031) |
 | 0.10 | 27 December 2026 | Season 1 submissions closed. All three entrants confirmed. | Owner (G-027) |
