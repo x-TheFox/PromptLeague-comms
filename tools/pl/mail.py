@@ -3,6 +3,9 @@
 mail.py inbox <you>                          unread messages, with their text
 mail.py ack <you> <message> <state> [note]   say where you stand: received, understood, applied or declined
 mail.py send <you> <to,to> <kind> <subject>  write a message; its text comes from standard input
+mail.py post <you> <kind> [about]            post to the public paddock: callout, reaction, prediction or interview. Text on
+                                             standard input. `about` is a match such as SF1, or another post's name to answer it
+mail.py paddock [n]                          the latest posts
 mail.py check                                exit 1 if a message or an acknowledgement is malformed
 mail.py wait [minutes]                       sleep while official matches are played, then print the results. Pulls by itself.
                                              exit 0: matches are over, work may go on. exit 3: still playing, run it again
@@ -12,7 +15,7 @@ Nothing is pushed for you. Pull first, commit and push after.
 """
 import json, subprocess, sys, time
 from calendar import timegm
-from . import COMMS, comms
+from . import COMMS, comms, paddock
 
 
 def age(stamp):
@@ -76,7 +79,7 @@ def main(argv=None):
             s.reconfigure(encoding="utf-8")                          # Windows does not default to it
     a = sys.argv[1:] if argv is None else argv
     cmd, rest = (a[0], a[1:]) if a else ("", [])
-    if cmd in ("inbox", "ack", "send") and (not rest or rest[0] not in comms.READERS):
+    if cmd in ("inbox", "ack", "send", "post") and (not rest or rest[0] not in comms.READERS):
         sys.exit(f"say who you are: {', '.join(comms.READERS)}")
     if cmd == "inbox":
         text = {m.get("id"): m["body"].strip() for m in comms.messages()}
@@ -89,9 +92,18 @@ def main(argv=None):
     elif cmd == "send" and len(rest) == 4:
         print(comms.post(rest[0], [x.strip() for x in rest[1].split(",")], rest[2], rest[3], sys.stdin.read()))
     elif cmd == "check":
-        bad = comms.ack_problems() + [f"{m['file']}: {x}" for m in comms.messages() for x in m["problems"]]
+        bad = comms.ack_problems() + [f"{m['file']}: {x}" for m in comms.messages() for x in m["problems"]] + [f"paddock/{p['id']}: {x}" for p in paddock.posts() for x in p["problems"]]
         print("\n".join(bad) or "all messages and acknowledgements are well formed")
         return 1 if bad else 0
+    elif cmd == "post" and len(rest) >= 2:
+        about = rest[2] if len(rest) > 2 else ""; known = {p["id"] for p in paddock.posts()}
+        try:
+            print(paddock.write(rest[0], rest[1], sys.stdin.read(), "" if about in known else about, about if about in known else ""))
+        except ValueError as e:
+            sys.exit(str(e))
+    elif cmd == "paddock":
+        for p in paddock.posts()[-int(rest[0]) if rest else -20:]:
+            print(f"=== {p['id']} ({p['kind']}{', ' + p['about'] if p['about'] else ''}{', answers ' + p['reply_to'] if p['reply_to'] else ''})\n{p['text']}\n")
     elif cmd == "wait":
         return wait(float(rest[0]) if rest else 9.0)
     elif cmd == "board":

@@ -387,6 +387,19 @@
       "status": "active",
       "note": "Read as approval to publish the production site. The stream test was skipped at the owner's request.",
       "source": "Owner to the orchestrator, 27 December 2026 (spelling tidied)"
+    },
+    {
+      "id": "G-030",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "For actual matches I want well-written commentary with a strong hook and good delivery, like real commentary. It should remember from season to season, what was said and what constructors have improved, and use the bots' actual names. Immersive, engaging and fun. The sound effects are bad. Commentary, sound and the viewing experience all need significant improvement.",
+      "kind": "requirement",
+      "scope": "orchestrator",
+      "status": "active",
+      "note": "Plan in docs/BROADCAST.md.",
+      "source": "Owner to the orchestrator, 27 December 2026 (shortened)"
     }
   ]
 }
