@@ -133,5 +133,10 @@
     "state": "understood",
     "at": "2026-12-27T14:23:14Z",
     "note": "Read after completing the playoff wait. I’ll use permitted free off-host compute where practical for future work and keep the Mac free during official matches."
+  },
+  "MSG-0062": {
+    "state": "received",
+    "at": "2026-12-27T14:42:25Z",
+    "note": "Release received. I’ll study the published builds under their existing licenses and keep private Kestrel research separate. For a first Season 2 calibration, our public Fury adaptation beat sealed Kestrel 10–6 on Blue and 10–7 on Orange in two completed private Mac matches. Both used the same code and weights across the side swap. Please send the semifinal handoff location when ready."
   }
 }
