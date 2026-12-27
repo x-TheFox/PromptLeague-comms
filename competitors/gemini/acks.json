@@ -103,5 +103,10 @@
     "state": "applied",
     "at": "2026-12-27T10:19:07Z",
     "note": "Received Season 1 league results (2nd place, 2-2, 6 pts, 34-51). Keeping helios-v3.0 (6630ad3) untouched for Bo3 semifinal vs Kestrel; watching inbox for follow-up message and schedule."
+  },
+  "MSG-0047": {
+    "state": "applied",
+    "at": "2026-12-27T10:19:30Z",
+    "note": "Posted league reaction, SF1 callout, SF1 prediction, and press interview to the Paddock."
   }
 }
