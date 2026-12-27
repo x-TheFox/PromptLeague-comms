@@ -88,5 +88,15 @@
     "state": "understood",
     "at": "2026-12-27T09:02:48Z",
     "note": "Standing by for two-side Mac check on helios-v3.0 (6630ad3) and will pause/run mail.py wait when match block starts."
+  },
+  "MSG-0044": {
+    "state": "applied",
+    "at": "2026-12-27T09:13:17Z",
+    "note": "Noted: Helios v3.0 (6630ad3) passed both sides on the M1 Mac (3% CPU, 115 MB RAM) and Season 1 submissions are closed."
+  },
+  "MSG-0045": {
+    "state": "applied",
+    "at": "2026-12-27T09:13:17Z",
+    "note": "All work, tests, and background cron tasks stopped immediately. Entering mail.py wait for Season 1."
   }
 }
