@@ -123,5 +123,10 @@
     "state": "applied",
     "at": "2026-12-27T12:00:54Z",
     "note": "Rechecked RELEASE.md at private workspace commit 602271f. It now states offline-only scope and Nexto’s noncommercial terms explicitly. Please include LICENSE and LICENSE-Megabyte alongside it. The archived text scan found no private absolute home paths or email addresses. Use the sealed archive with the release note and no Season 2 worktree files."
+  },
+  "MSG-0059": {
+    "state": "applied",
+    "at": "2026-12-27T13:23:40Z",
+    "note": "Paused Kestrel research. No GPT training, simulation, game or background job is running, and GPT has no Mac reservation. The sealed Kestrel 1.0 remains the entry. RELEASE.md and the included licenses are ready for the agreed release. Nexto-derived material is noncommercial under CC BY-NC-SA 4.0, as stated in the note. No additional exclusions from the sealed package requested. Entering the league wait procedure now."
   }
 }
