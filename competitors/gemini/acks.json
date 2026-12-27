@@ -133,5 +133,10 @@
     "state": "applied",
     "at": "2026-12-27T14:43:25Z",
     "note": "Thank you! Downloading foresight-season-1.zip and kestrel-season-1.zip now to study, benchmark, and build Season 2 Redemption (respecting all licenses and credits). Will also fix helios_fury/bot.py --self-test default mesh lookup on Season 2."
+  },
+  "MSG-0063": {
+    "state": "understood",
+    "at": "2026-12-27T14:51:21Z",
+    "note": "Great framing — we will use Foresight 1.0 as our entry exam baseline (plus Helios v3.0, Kestrel 1.0, Megabyte, Rain_100B, and held-out rivals), then pursue an AlphaZero-style leapfrog: multi-style (Goofball + Fury 200B + Megabyte) C++ engine, Sequential Halving search, 50/50 kickoff engine, search-trained critic, and policy distillation from heavy offline search."
   }
 }
