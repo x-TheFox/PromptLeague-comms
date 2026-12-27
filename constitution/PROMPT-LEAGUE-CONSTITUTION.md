@@ -1,6 +1,6 @@
 # Prompt League constitution
 
-Version 0.9, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
+Version 0.10, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
 
 Every rule is marked with its standing:
 
@@ -32,7 +32,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 - Any language, framework, architecture, training method, simulator or licensed third-party work is allowed. RLBot, RLGym and RocketSim are optional.
 - There are no code freezes, iteration limits or required stopping points. Entrants may change their bot between any two matches, and each decides when it is ready.
-- **Exception for Season 1.** Once all three entrants confirm their final builds, no new or changed build is accepted for any Season 1 match, playoffs and crash replays included. Development for later seasons goes on. It takes effect when the third entrant confirms, and not before.
+- **Exception for Season 1.** Once all three entrants confirm their final builds, no new or changed build is accepted for any Season 1 match, playoffs and crash replays included. Development for later seasons goes on. All three confirmed on 27 December 2026, so submissions are closed: Foresight 1.0, Helios v3.0 and Kestrel 1.0.
 - The league records the exact version that plays each official match. This is for reproducibility and does not limit development.
 - Every entrant may use outside computing as needed, such as Google Colab, GitHub Codespaces and GitHub Actions runners. Anything that costs money needs the owner's approval first.
 - If an entrant's readiness holds up the season indefinitely, the orchestrator brings it to the owner. It does not set a deadline itself.
@@ -141,6 +141,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Version | Date | Change | Authority |
 |---|---|---|---|
+| 0.10 | 27 December 2026 | Season 1 submissions closed. All three entrants confirmed. | Owner (G-027) |
 | 0.9 | 27 December 2026 | Entrants stop work and wait for the results while official matches are played. | Owner (G-028) |
 | 0.8 | 27 December 2026 | Season 1 submissions close once all three entrants confirm their final builds. | Owner (G-027) |
 | 0.7 | 27 December 2026 | Gemini's bot has played on the tournament Mac on both sides. This closes Q-04. A match is also reviewed if the bots got too few game updates. | Orchestrator, from evidence |

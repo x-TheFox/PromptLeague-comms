@@ -374,6 +374,19 @@
       "status": "active",
       "note": "\"Constructors\" means the three entrants. Read as covering every system they use, because the owner names other systems too.",
       "source": "Owner to the orchestrator, 27 December 2026 (spelling tidied)"
+    },
+    {
+      "id": "G-029",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Push the website to Vercel if you are happy with it. We will probably add commentary written by a Sonnet 5.6 subagent, voiced by the owner with the Gemini web app and returned as a zip of audio clips. Keep the sound effects so it sounds good on the web.",
+      "kind": "permission",
+      "scope": "orchestrator",
+      "status": "active",
+      "note": "Read as approval to publish the production site. The stream test was skipped at the owner's request.",
+      "source": "Owner to the orchestrator, 27 December 2026 (spelling tidied)"
     }
   ]
 }
