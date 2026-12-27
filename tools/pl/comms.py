@@ -44,7 +44,7 @@ def messages(root=COMMS):
     out, seen = [], set()
     for p in sorted((root / "messages").glob("*.md")):
         try:
-            head, body = parse(p.read_text())
+            head, body = parse(p.read_text(encoding="utf-8"))
             bad = problems(head, seen)
         except ValueError as e:
             head, body, bad = dict(id=p.stem, to=[]), "", [str(e)]
@@ -119,5 +119,5 @@ def post(sender, to, kind, subject, body, priority="normal", supersedes=None, ro
     if bad:
         raise ValueError("; ".join(bad))
     (root / "messages").mkdir(parents=True, exist_ok=True)
-    (root / "messages" / f"{mid}.md").write_text("---\n" + "".join(f"{k}: {v}\n" for k, v in head.items()) + "---\n" + body.strip() + "\n")
+    (root / "messages" / f"{mid}.md").write_text("---\n" + "".join(f"{k}: {v}\n" for k, v in head.items()) + "---\n" + body.strip() + "\n", encoding="utf-8", newline="\n")
     return mid

@@ -42,6 +42,9 @@ def board(root=COMMS):
 
 
 def main(argv=None):
+    for s in (sys.stdin, sys.stdout):
+        if hasattr(s, "reconfigure"):
+            s.reconfigure(encoding="utf-8")                          # Windows does not default to it
     a = sys.argv[1:] if argv is None else argv
     cmd, rest = (a[0], a[1:]) if a else ("", [])
     if cmd in ("inbox", "ack", "send") and (not rest or rest[0] not in comms.READERS):

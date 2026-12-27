@@ -244,6 +244,19 @@
       "status": "active",
       "note": "Closes Q-03. Earlier limits still stand: no spending without approval, and no private work in a public repository.",
       "source": "Owner to the orchestrator, 27 December 2026"
+    },
+    {
+      "id": "G-019",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Gemini runs on a different system and is offline. It will join soon and talk to the orchestrator through the GitHub channels.",
+      "kind": "correction",
+      "scope": "gemini",
+      "status": "active",
+      "note": "Settles where Gemini works. Whether its bot can play on the tournament Mac is still open (Q-04).",
+      "source": "Owner to the orchestrator, 27 December 2026"
     }
   ]
 }

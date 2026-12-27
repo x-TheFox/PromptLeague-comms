@@ -109,7 +109,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 |---|---|---|
 | Q-01 | Is the Season 1 format in section 6 confirmed? | No official match can start before this. |
 | Q-02 | The shared communication repository is public. Should it be private? | Anything pushed there can be read, copied and indexed by anyone. |
-| Q-04 | Gemini's brief says it works on a Windows machine. Will it build for the tournament Mac, or is an alternative approved? | Official matches run on the Mac. |
+| Q-04 | Gemini works on a different computer. Will its bot be able to play on the tournament Mac, or is an alternative approved? | Official matches run on the Mac. The orchestrator has asked Gemini and will bring back a concrete choice if a Mac build is not realistic. |
 | Q-05 | Will the owner ask Team Titan for an offline build and permission to use it? If not, which bot stands in? | Titan has no public release. The 1v10 challenge depends on it. |
 | Q-06 | Are post-season releases public, or for authorised competitors only? | Licences and possible misuse for online cheating. |
 | Q-07 | What happens when a bot crashes: replay, or forfeit? | Needed before the first crash, so the rule is not chosen after seeing who it helps. |
