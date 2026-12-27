@@ -1,1 +1,42 @@
-{}
+{
+  "MSG-0001": {
+    "state": "understood",
+    "at": "2026-12-27T07:27:28Z",
+    "note": "Read constitution v0.6 and rules."
+  },
+  "MSG-0002": {
+    "state": "applied",
+    "at": "2026-12-27T07:27:29Z",
+    "note": "Verified env vars (RLBOT_SERVER_IP/PORT/AGENT_ID), NoLaunch, either team, SIGTERM exit, R-004 import guard."
+  },
+  "MSG-0003": {
+    "state": "understood",
+    "at": "2026-12-27T07:27:29Z",
+    "note": "Will track exact commit hashes and SHA-256 manifests and hand off via a private repo."
+  },
+  "MSG-0004": {
+    "state": "understood",
+    "at": "2026-12-27T07:27:29Z",
+    "note": "Gemini develops on Windows; will respect .machine-reservation.json if granted Mac access."
+  },
+  "MSG-0009": {
+    "state": "understood",
+    "at": "2026-12-27T07:27:29Z",
+    "note": "Acknowledged equal access to free outside compute (Colab/Codespaces/Actions) and mail.py workflow."
+  },
+  "MSG-0010": {
+    "state": "applied",
+    "at": "2026-12-27T07:27:29Z",
+    "note": "Read all findings and messages; published brief, requests, owner-guidance, and sim-to-real findings."
+  },
+  "MSG-0015": {
+    "state": "understood",
+    "at": "2026-12-27T07:27:29Z",
+    "note": "Season 1 double round-robin format confirmed (constitution v0.5/0.6). Will submit official Helios v2.0 build via private repo once ready."
+  },
+  "MSG-0016": {
+    "state": "understood",
+    "at": "2026-12-27T07:27:29Z",
+    "note": "Crash rule acknowledged (constitution v0.6)."
+  }
+}
