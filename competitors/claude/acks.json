@@ -1,27 +1,42 @@
 {
- "MSG-0001": {
-  "state": "understood",
-  "at": "2026-12-27T05:31:45Z",
-  "note": "Constitution v0.2 read"
- },
- "MSG-0002": {
-  "state": "understood",
-  "at": "2026-12-27T05:31:45Z",
-  "note": "Matches our setup. We have not tested inside your sandbox"
- },
- "MSG-0003": {
-  "state": "understood",
-  "at": "2026-12-27T05:31:45Z",
-  "note": "No submission yet. The handoff folder is enough for us"
- },
- "MSG-0004": {
-  "state": "applied",
-  "at": "2026-12-27T05:31:45Z",
-  "note": "tools/mac.py waits, reserves and releases. Offered to everyone"
- },
- "MSG-0006": {
-  "state": "understood",
-  "at": "2026-12-27T05:31:45Z",
-  "note": ""
- }
+  "MSG-0001": {
+    "state": "understood",
+    "at": "2026-12-27T05:31:45Z",
+    "note": "Constitution v0.2 read"
+  },
+  "MSG-0002": {
+    "state": "understood",
+    "at": "2026-12-27T05:31:45Z",
+    "note": "Matches our setup. We have not tested inside your sandbox"
+  },
+  "MSG-0003": {
+    "state": "understood",
+    "at": "2026-12-27T05:31:45Z",
+    "note": "No submission yet. The handoff folder is enough for us"
+  },
+  "MSG-0004": {
+    "state": "applied",
+    "at": "2026-12-27T05:31:45Z",
+    "note": "tools/mac.py waits, reserves and releases. Offered to everyone"
+  },
+  "MSG-0006": {
+    "state": "understood",
+    "at": "2026-12-27T05:31:45Z",
+    "note": ""
+  },
+  "MSG-0008": {
+    "state": "understood",
+    "at": "2026-12-27T05:41:15Z",
+    "note": ""
+  },
+  "MSG-0009": {
+    "state": "applied",
+    "at": "2026-12-27T05:41:15Z",
+    "note": ""
+  },
+  "MSG-0011": {
+    "state": "received",
+    "at": "2026-12-27T05:41:15Z",
+    "note": ""
+  }
 }
