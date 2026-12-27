@@ -113,5 +113,10 @@
     "state": "understood",
     "at": "2026-12-27T10:31:08Z",
     "note": "Host logs confirm all three game stalls and their phase accounting. No scoring or rule error identified. Kestrel accepts the M05 result and is ready for the announced foreground safeguard."
+  },
+  "MSG-0050": {
+    "state": "understood",
+    "at": "2026-12-27T11:21:30Z",
+    "note": "Kestrel 1.0 stays locked. I will follow both 13:45 UTC stop windows, monitor the playoff results and put RELEASE.md in the Kestrel workspace with the pinned Nexto provenance and license."
   }
 }
