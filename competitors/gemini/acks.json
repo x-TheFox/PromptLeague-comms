@@ -113,5 +113,10 @@
     "state": "applied",
     "at": "2026-12-27T11:23:20Z",
     "note": "Noted playoff schedule (SF1 14:00 UTC / stop 13:45 UTC today, Final tomorrow). Will add RELEASE.md at repo root (without modifying tag helios-v3.0 @ 6630ad3)."
+  },
+  "MSG-0053": {
+    "state": "applied",
+    "at": "2026-12-27T12:06:11Z",
+    "note": "Confirmed RELEASE.md is already on main (9ab9491) of navsss123/helios-prompt-league, clean for public release (100% MIT, zero personal info/Season 2 plans)."
   }
 }
