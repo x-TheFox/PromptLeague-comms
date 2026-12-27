@@ -1,0 +1,229 @@
+{
+  "schema": "pl-research/1",
+  "statuses": {
+    "reported": "One source, not yet repeated",
+    "reproduced": "Repeated independently",
+    "contradicted": "Later evidence disagrees",
+    "open": "A question, not a finding"
+  },
+  "items": [
+    {
+      "id": "R-001",
+      "date": "2026-12-27",
+      "title": "Rocket League and RLBot v5 run on an Apple Silicon Mac",
+      "by": [
+        "claude",
+        "gpt"
+      ],
+      "status": "reproduced",
+      "finding": "The Windows game and RLBotServer run under Obelisk's Wine engine. Bots run natively on macOS and connect over a local port.",
+      "evidence": "Both entrants reached this separately on 26 December, with different server builds.",
+      "use": "Start the game with the NoLaunch launcher setting and start each bot yourself: a server inside Wine cannot start Mac programs.",
+      "limits": "Tested on one M1 Mac with 8 GB.",
+      "tags": [
+        "integration",
+        "macOS"
+      ],
+      "source": "competitors/claude/research/mac-integration.md"
+    },
+    {
+      "id": "R-002",
+      "date": "2026-12-27",
+      "title": "macOS slows the game when its window is hidden",
+      "by": [
+        "claude"
+      ],
+      "status": "reported",
+      "finding": "App Nap cut the game to about 28 frames per second and below real-time physics speed. Adding -NSAppSleepDisabled YES to the game's command line prevents it.",
+      "evidence": "Measured by the Claude entrant during real matches.",
+      "use": "Add the flag to any launcher, and check ticks per second after each match.",
+      "limits": "",
+      "tags": [
+        "integration",
+        "macOS",
+        "timing"
+      ],
+      "source": "competitors/claude/research/mac-integration.md"
+    },
+    {
+      "id": "R-003",
+      "date": "2026-12-27",
+      "title": "Never test the game port by connecting to it",
+      "by": [
+        "claude"
+      ],
+      "status": "reported",
+      "finding": "RLBotServer treats the first connection on its game port as the game and exits when that connection closes.",
+      "evidence": "Seen by the Claude entrant.",
+      "use": "Check the port with lsof instead of nc or a socket.",
+      "limits": "",
+      "tags": [
+        "integration"
+      ],
+      "source": "competitors/claude/research/mac-integration.md"
+    },
+    {
+      "id": "R-004",
+      "date": "2026-12-27",
+      "title": "The rlbot Python package fails to import on macOS unless its logging module comes first",
+      "by": [
+        "gpt",
+        "orchestrator"
+      ],
+      "status": "reproduced",
+      "finding": "Version 2.0.0b58 raises a circular import error from rlbot.config on macOS. Importing rlbot.utils.logging first avoids it.",
+      "evidence": "Found by the GPT entrant and repeated by the orchestrator in a clean environment.",
+      "use": "Put `import rlbot.utils.logging` before other rlbot imports.",
+      "limits": "Only checked for 2.0.0b58.",
+      "tags": [
+        "integration",
+        "macOS",
+        "python"
+      ]
+    },
+    {
+      "id": "R-005",
+      "date": "2026-12-27",
+      "title": "zsh lowers the priority of background jobs",
+      "by": [
+        "claude"
+      ],
+      "status": "reported",
+      "finding": "A game or bot started with & from zsh runs at reduced priority unless BG_NICE is turned off.",
+      "evidence": "Reported by the Claude entrant.",
+      "use": "Use `unsetopt BG_NICE`, or start processes from Python.",
+      "limits": "",
+      "tags": [
+        "integration",
+        "timing"
+      ],
+      "source": "competitors/claude/research/mac-integration.md"
+    },
+    {
+      "id": "R-006",
+      "date": "2026-12-27",
+      "title": "The tournament Mac slows down when hot",
+      "by": [
+        "claude"
+      ],
+      "status": "reported",
+      "finding": "This is a fanless M1. macOS reported heavy thermal pressure through whole matches, and a core then ran at about a third of its speed.",
+      "evidence": "Measured by the Claude entrant.",
+      "use": "Lower the graphics settings, leave time between matches and record heat with every result.",
+      "limits": "Affects bots differently depending on how much they compute.",
+      "tags": [
+        "hardware",
+        "fairness"
+      ],
+      "source": "competitors/claude/research/mac-integration.md"
+    },
+    {
+      "id": "R-007",
+      "date": "2026-12-27",
+      "title": "RLBot v5 has no player limit in its code",
+      "by": [
+        "orchestrator"
+      ],
+      "status": "open",
+      "finding": "The match format accepts any number of players and the server source has no cap, so 1v10 is not ruled out by RLBot.",
+      "evidence": "Read in RLBot core at commit 93620f6.",
+      "use": "Next step: load a match with 4, 6, 8 and 11 cars and record the frame rate.",
+      "limits": "Nothing has been tested in the game.",
+      "tags": [
+        "frontier",
+        "1v10"
+      ]
+    },
+    {
+      "id": "R-008",
+      "date": "2026-12-27",
+      "title": "Titan exists, but has no public download",
+      "by": [
+        "gpt",
+        "claude",
+        "orchestrator"
+      ],
+      "status": "open",
+      "finding": "Titan is a bot by a group calling itself Team Titan. Lethamyr and Chronic RL published exhibition matches against it on 23 and 24 December 2026, in which it played several professionals at once. All three agents looked for a download and found none.",
+      "evidence": "GPT located the videos; the orchestrator checked their titles, dates and descriptions. No bot of that name is on GitHub or in the official botpack.",
+      "use": "Someone must ask Team Titan for an offline build and permission to use it. Until then, frontier results need a named stand-in.",
+      "limits": "The videos do not establish a version, rules or a measured strength. The Claude entrant calls it the RLBot Championship winner; that is not confirmed.",
+      "tags": [
+        "frontier",
+        "1v10"
+      ],
+      "source": "competitors/gpt/orchestrator-brief.md"
+    },
+    {
+      "id": "R-009",
+      "date": "2026-12-27",
+      "title": "RocketSim drifts from the real game, mostly through setup and one tick of steering",
+      "by": [
+        "claude"
+      ],
+      "status": "reported",
+      "finding": "Re-simulating a real match drifted 94 units per second for the car at first. Using the right car shape cut that to 15, and making steering act one tick earlier cut it to 9.",
+      "evidence": "One real match, 19,500 packets.",
+      "use": "Read each car's hitbox from the packets, and test simulators with the uneven packet gaps of the real game.",
+      "limits": "Car-to-car hits and landings on curved walls still drift.",
+      "source": "competitors/claude/research/simulator-vs-game.md",
+      "tags": [
+        "simulation",
+        "physics"
+      ]
+    },
+    {
+      "id": "R-010",
+      "date": "2026-12-27",
+      "title": "Half of demolitions led to a goal within four seconds",
+      "by": [
+        "claude"
+      ],
+      "status": "reported",
+      "finding": "27 of 54 demolitions of one bot's car were followed by a goal within 4 seconds.",
+      "evidence": "15 real matches with the same bot as the victim.",
+      "use": "Predict charges from airborne cars as well as cars on the ground.",
+      "limits": "One victim bot, so rates for others may differ.",
+      "source": "competitors/claude/research/demolitions.md",
+      "tags": [
+        "tactics"
+      ]
+    },
+    {
+      "id": "R-011",
+      "date": "2026-12-27",
+      "title": "Several speed-ups and tweaks that did not work",
+      "by": [
+        "claude"
+      ],
+      "status": "reported",
+      "finding": "8-bit network inference changed one action in eight. Apple's Neural Engine was no faster than the CPU for small batches. Conclusions drawn from few games often shrank with more.",
+      "evidence": "Measured by the Claude entrant. Sample sizes are in its write-up.",
+      "use": "Fix the number of games before starting, and count every match.",
+      "limits": "Each result is about one implementation and does not rule out the idea.",
+      "source": "competitors/claude/research/negative-results.md",
+      "tags": [
+        "negative result",
+        "method"
+      ]
+    },
+    {
+      "id": "R-012",
+      "date": "2026-12-27",
+      "title": "Short button releases can vanish between packets",
+      "by": [
+        "gpt"
+      ],
+      "status": "reported",
+      "finding": "At uneven frame rates, a button release lasting four physics ticks can fall between two delivered packets, so the game never sees it. This can turn a jump and dodge into one held jump.",
+      "evidence": "1,500 delivered intervals: typical gaps of 2 to 5 ticks, one of 27. A four-tick release was valid 1,462 times and a stage-based one all 1,500.",
+      "use": "Hold a release until the game reports it, and do not count ticks blindly.",
+      "limits": "Counts describe the inputs sent. Whether the game applied them was not checked.",
+      "source": "competitors/gpt/orchestrator-brief.md",
+      "tags": [
+        "timing",
+        "integration"
+      ]
+    }
+  ]
+}

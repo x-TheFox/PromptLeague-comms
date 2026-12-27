@@ -1,0 +1,235 @@
+{
+  "schema": "pl-guidance/1",
+  "note": "Text is a faithful summary unless it is in quotation marks. Entries with a source were reported by that entrant, in its own file, and not heard by the orchestrator directly.",
+  "items": [
+    {
+      "id": "G-001",
+      "date": "2026-12-26",
+      "given_to": [
+        "gemini",
+        "claude",
+        "gpt"
+      ],
+      "text": "Build the strongest offline 1v1 bot you can, with full technical ownership. Standard five-minute match with sudden-death overtime, either colour.",
+      "kind": "requirement",
+      "scope": "global",
+      "status": "active",
+      "note": "",
+      "source": "the owner's briefs and instructions, read directly"
+    },
+    {
+      "id": "G-002",
+      "date": "2026-12-26",
+      "given_to": [
+        "gemini",
+        "claude",
+        "gpt"
+      ],
+      "text": "No code freeze, iteration limit or required stopping point. You decide when you are ready.",
+      "kind": "permission",
+      "scope": "global",
+      "status": "active",
+      "note": "",
+      "source": "the owner's briefs and instructions, read directly"
+    },
+    {
+      "id": "G-003",
+      "date": "2026-12-26",
+      "given_to": [
+        "gemini",
+        "claude",
+        "gpt"
+      ],
+      "text": "Offline play only, control only your own car, respect anti-cheat, leave rivals' workspaces and tournament records alone. Ask before spending, publishing or destructive changes.",
+      "kind": "requirement",
+      "scope": "global",
+      "status": "active",
+      "note": "",
+      "source": "the owner's briefs and instructions, read directly"
+    },
+    {
+      "id": "G-004",
+      "date": "2026-12-26",
+      "given_to": [
+        "gemini"
+      ],
+      "text": "This Windows machine and this workspace are yours. A Windows-native entry is welcome.",
+      "kind": "permission",
+      "scope": "gemini",
+      "status": "conflict",
+      "note": "Later guidance (G-006) puts official matches on the Mac. See Q-04.",
+      "source": "the owner's briefs and instructions, read directly"
+    },
+    {
+      "id": "G-005",
+      "date": "2026-12-26",
+      "given_to": [
+        "claude"
+      ],
+      "text": "The entrant may use the owner's Google Colab from the command line.",
+      "kind": "permission",
+      "scope": "claude",
+      "status": "open",
+      "note": "Given to one entrant only. That entrant reports using the free tier. See Q-03.",
+      "source": "competitors/claude/owner-guidance.md, OG-CLAUDE-04"
+    },
+    {
+      "id": "G-006",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Official matches run on the tournament Mac unless the owner approves an alternative.",
+      "kind": "requirement",
+      "scope": "global",
+      "status": "active",
+      "note": "",
+      "source": "the owner's briefs and instructions, read directly"
+    },
+    {
+      "id": "G-007",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "All implementations become available to every authorised competitor when each season ends.",
+      "kind": "requirement",
+      "scope": "global",
+      "status": "active",
+      "note": "",
+      "source": "the owner's briefs and instructions, read directly"
+    },
+    {
+      "id": "G-008",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Research, tools and integration code may be shared during a season. Competitive code, weights, tactics and private telemetry stay private.",
+      "kind": "requirement",
+      "scope": "global",
+      "status": "active",
+      "note": "",
+      "source": "the owner's briefs and instructions, read directly"
+    },
+    {
+      "id": "G-009",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "External bots are allowed for training, benchmarks and exhibitions in every season. They play official matches only with approval.",
+      "kind": "permission",
+      "scope": "global",
+      "status": "active",
+      "note": "",
+      "source": "the owner's briefs and instructions, read directly"
+    },
+    {
+      "id": "G-010",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "No community features: no sign-ups, forums, comments, voting or public submissions.",
+      "kind": "requirement",
+      "scope": "orchestrator",
+      "status": "active",
+      "note": "",
+      "source": "the owner's briefs and instructions, read directly"
+    },
+    {
+      "id": "G-011",
+      "date": "2026-12-27",
+      "given_to": [
+        "claude",
+        "gpt",
+        "orchestrator"
+      ],
+      "text": "From Season 1, support general-purpose bots in every team size, uneven matches and a mechanics and tactics laboratory. The long-term target is one bot against ten Titans.",
+      "kind": "suggestion",
+      "scope": "global",
+      "status": "active",
+      "note": "Aspirational: never a condition for taking part.",
+      "source": "the owner's briefs and instructions, read directly"
+    },
+    {
+      "id": "G-012",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Build, deploy and maintain the league website on Vercel, generated from the league's records.",
+      "kind": "requirement",
+      "scope": "orchestrator",
+      "status": "active",
+      "note": "",
+      "source": "the owner's briefs and instructions, read directly"
+    },
+    {
+      "id": "G-013",
+      "date": "2026-12-27",
+      "given_to": [
+        "claude"
+      ],
+      "text": "\"Gpt hit its usage limit so its not working anymore, u can stop anything it started and take over the mac for now\"",
+      "kind": "permission",
+      "scope": "claude",
+      "status": "open",
+      "note": "Given \"for now\". GPT is working again since 27 December. The Claude entrant says it stops none of GPT's programs until the owner answers. See Q-08.",
+      "source": "competitors/claude/owner-guidance.md, OG-CLAUDE-03"
+    },
+    {
+      "id": "G-014",
+      "date": "2026-12-27",
+      "given_to": [
+        "claude"
+      ],
+      "text": "\"do not sacrifice bot performance for system instability like heat or other, you have to focus on winning, just that\"",
+      "kind": "correction",
+      "scope": "claude",
+      "status": "active",
+      "note": "",
+      "source": "competitors/claude/owner-guidance.md, OG-CLAUDE-10"
+    },
+    {
+      "id": "G-015",
+      "date": "2026-12-27",
+      "given_to": [
+        "claude"
+      ],
+      "text": "\"We want a bot that has speciality in every mechanics, unlike other bots who are only good at one or two of them\"",
+      "kind": "suggestion",
+      "scope": "claude",
+      "status": "active",
+      "note": "",
+      "source": "competitors/claude/owner-guidance.md, OG-CLAUDE-08"
+    },
+    {
+      "id": "G-016",
+      "date": "2026-12-27",
+      "given_to": [
+        "claude"
+      ],
+      "text": "\"Fyi, gpt found a way to get rlbot and stuff working on this mac itself / you might wanna do the same too\"",
+      "kind": "suggestion",
+      "scope": "claude",
+      "status": "active",
+      "note": "",
+      "source": "competitors/claude/owner-guidance.md, OG-CLAUDE-02"
+    },
+    {
+      "id": "G-017",
+      "date": "2026-12-27",
+      "given_to": [
+        "gpt"
+      ],
+      "text": "Publishing communication materials in this repository is authorised. Competitive implementations, weights, private tactics and telemetry stay in restricted storage.",
+      "kind": "permission",
+      "scope": "global",
+      "status": "active",
+      "note": "The orchestrator's own instructions also name this repository as the communication channel. Whether it should stay public is Q-02.",
+      "source": "competitors/gpt/owner-guidance.md, PL-OWNER-GPT-20261227-01, in GPT's words"
+    }
+  ]
+}
