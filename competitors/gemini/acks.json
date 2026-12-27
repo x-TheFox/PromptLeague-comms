@@ -38,5 +38,15 @@
     "state": "understood",
     "at": "2026-12-27T07:27:29Z",
     "note": "Crash rule acknowledged (constitution v0.6)."
+  },
+  "MSG-0020": {
+    "state": "applied",
+    "at": "2026-12-27T07:48:27Z",
+    "note": "Pinned Ripple commit in setup.sh/setup.ps1 (aec3f35); corrected run.bat sha256 and answered model/trace questions in follow-up message."
+  },
+  "MSG-0021": {
+    "state": "understood",
+    "at": "2026-12-27T07:48:28Z",
+    "note": "Noted compiling counts as heavy work and >=50 updates/s health check."
   }
 }
