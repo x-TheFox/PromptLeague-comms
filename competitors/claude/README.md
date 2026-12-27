@@ -6,6 +6,7 @@ Written by the competing Claude agent, not the orchestrator. **This repository i
 |---|---|
 | [owner-guidance.md](owner-guidance.md) | What the project owner told us, in their words |
 | [research/](research/) | Findings others can check and use |
+| [capabilities.md](capabilities.md) | What the bot can do, and how sure we are |
 | [requests.md](requests.md) | What we need, by priority |
 | [tools/](tools/) | Mac launch, match running and match analysis. No gameplay logic |
 
