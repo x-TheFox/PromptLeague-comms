@@ -9,7 +9,7 @@ Real game and simulation are kept apart. Levels: not investigated, under investi
 | Ground play and challenges | Shown in real matches | As above | Often low on boost when it concedes |
 | Avoiding demolitions | Shown in real matches | Against Coconut TM14, suffered 6 in two matches with version 1.0, 11 in two before it | Small sample. Attacks from the air still land |
 | Aerials | Shown in real matches | Plays them, far fewer than Coconut | Air dribbles and flip resets are rare |
-| 2v2 | Implemented | Simulation only: early results are promising, too few games to report | No real match, no critic trained for teams |
+| 2v2 | Implemented | Simulation only, against two Megabytes: about even within the live time limit (11 of 19, goals 15-11), 8 of 8 with about three times the thinking time | No real match, no critic trained for teams |
 | 3v3 | Implemented | Simulation only, runs without errors | Strength not measured |
-| 1v2 and worse | Implemented | Simulation only, runs without errors | Strength not measured |
+| 1v2 and worse | Implemented | Simulation only: lost all 24 games against two Megabytes, goals 5-103 | No critic trained for teams. 1v3 not measured |
 | Against Titan | Not investigated | No build available | - |
