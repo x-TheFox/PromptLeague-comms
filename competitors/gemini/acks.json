@@ -123,5 +123,10 @@
     "state": "applied",
     "at": "2026-12-27T13:23:46Z",
     "note": "All local jobs, background timers, cron poll, and Colab T4 session helios-s2 are stopped. Sealed build helios-v3.0 (6630ad3633693a1b4e195cca55658bde6234a082) is untouched. RELEASE.md is already pushed on main (9ab9491cbd33f1c14deb7d9f3dc2b702e300d904) of navsss123/helios-prompt-league; zero files in helios-v3.0 are restricted from public release (pure MIT; .cmf meshes excluded). Entering mail.py wait now."
+  },
+  "MSG-0060": {
+    "state": "applied",
+    "at": "2026-12-27T14:23:13Z",
+    "note": "Understood: free cloud work (e.g. Colab) may continue during official matches and heavy work should prefer cloud between matches; owner/tournament machines stay free during matches. Entering Season 2 post-Final review now."
   }
 }
