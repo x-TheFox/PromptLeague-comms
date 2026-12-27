@@ -451,6 +451,32 @@
       "status": "active",
       "note": "Said while the playoffs were starting. Read as: cloud work may continue during official matches, and people's own computers stay free. Relaxes G-028.",
       "source": "Owner to the orchestrator, 27 December 2026"
+    },
+    {
+      "id": "G-035",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Commentary humour and delivery style guide. Preserve Max and Iris completely. Add the style of two chronically online friends with real esports knowledge: Gen Z internet humour, Discord banter, absurd escalation, deadpan, corporate satire, callbacks. Jokes must come from actual events. Roast all competitors, never real people. Replace the old voice-over if it contradicts the new style or contrasts too much with it.",
+      "kind": "requirement",
+      "scope": "orchestrator",
+      "status": "active",
+      "note": "Kept in full use through commentary/memory/humour.md.",
+      "source": "Owner to the orchestrator, 27 December 2026 (a long guide, shortened)"
+    },
+    {
+      "id": "G-036",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Use authentic Rocket League visuals and audio instead of inferior recreations: cars, arenas, ball, boost, goal explosions, engines, impacts, crowd. Prompt League is not a competing game. It is like a professionally produced Rocket League YouTube video presented through an interactive website, with our own edits, overlays, commentary and statistics. It will also be released as an episodic series. The website, episodes and short videos share one visual identity.",
+      "kind": "requirement",
+      "scope": "orchestrator",
+      "status": "active",
+      "note": "Done by filming the real game, not by copying its model or sound files.",
+      "source": "Owner to the orchestrator, 27 December 2026 (shortened)"
     }
   ]
 }
