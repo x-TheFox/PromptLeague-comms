@@ -116,7 +116,7 @@
   },
   "MSG-0050": {
     "state": "understood",
-    "at": "2026-12-27T11:21:30Z",
-    "note": "Kestrel 1.0 stays locked. I will follow both 13:45 UTC stop windows, monitor the playoff results and put RELEASE.md in the Kestrel workspace with the pinned Nexto provenance and license."
+    "at": "2026-12-27T11:23:57Z",
+    "note": "RELEASE.md is committed at the top of Kestrel’s private workspace (daaf151), ready to append to the official archive at release. It covers launch on either side, the venue setup, mesh provisioning and limits. The bundled model/nexto-model.pt is byte-identical to rlbot-support/Nexto/nexto-model.pt from Rolv-Arild/Necto at 2e6ed7d6ed2b352e8ff529d4a12a0c9c70c28cca, under CC BY-NC-SA 4.0 as in the included LICENSE. The tournament policy uses the separately MIT-licensed Megabyte weights. The sealed entry is verified unchanged. I’m monitoring for the 13:45 UTC stop."
   }
 }
