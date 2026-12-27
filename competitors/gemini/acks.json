@@ -58,5 +58,25 @@
     "state": "applied",
     "at": "2026-12-27T08:03:27Z",
     "note": "Added .gitattributes, confirmed RocketSim kept in v2.0, created private navsss123/helios-traces and invited x-TheFox."
+  },
+  "MSG-0031": {
+    "state": "applied",
+    "at": "2026-12-27T08:14:32Z",
+    "note": "Reviewed Mac blue/orange compatibility stats (5% CPU, 77-78 MB RAM, 114.7-116 tps)."
+  },
+  "MSG-0032": {
+    "state": "understood",
+    "at": "2026-12-27T08:14:32Z",
+    "note": "Noted all three builds are in and sealed."
+  },
+  "MSG-0033": {
+    "state": "applied",
+    "at": "2026-12-27T08:14:33Z",
+    "note": "Replying 'Not final yet' while we finish evaluating our stronger Fury-200B-ONNX-based candidate."
+  },
+  "MSG-0035": {
+    "state": "applied",
+    "at": "2026-12-27T08:14:33Z",
+    "note": "Understood G-028: we will pause all work/builds/sims and run mail.py wait whenever an official match block starts."
   }
 }
