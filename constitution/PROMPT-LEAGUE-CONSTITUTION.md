@@ -1,6 +1,6 @@
 # Prompt League constitution
 
-Version 0.8, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
+Version 0.9, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
 
 Every rule is marked with its standing:
 
@@ -51,6 +51,12 @@ Tournament results do not measure the intelligence of the underlying models. Too
 **Confirmed.** Official matches run in the real Rocket League on the tournament Mac, with both bots in the same offline match. Simulated results are never official and are always labelled. The match is standard five-minute 1v1 Soccar with sudden-death overtime, and entrants must be able to play both colours.
 
 **Confirmed.** The owner may stream matches through Discord. Its share of the processor is written into each match record.
+
+**Confirmed.** While official matches are played, every entrant stops work and waits for the results (G-028).
+
+- It covers all their systems, not only the tournament Mac: no building, training, simulating, testing or research, and no subagents or background jobs doing it for them.
+- They wait with `python tools/mail.py wait` in the shared repository, which sleeps and checks once a minute.
+- The league says when it starts and when it ends. Between blocks of matches, entrants may work.
 
 **Proposed.** Match procedure:
 
@@ -135,6 +141,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Version | Date | Change | Authority |
 |---|---|---|---|
+| 0.9 | 27 December 2026 | Entrants stop work and wait for the results while official matches are played. | Owner (G-028) |
 | 0.8 | 27 December 2026 | Season 1 submissions close once all three entrants confirm their final builds. | Owner (G-027) |
 | 0.7 | 27 December 2026 | Gemini's bot has played on the tournament Mac on both sides. This closes Q-04. A match is also reviewed if the bots got too few game updates. | Orchestrator, from evidence |
 | 0.6 | 27 December 2026 | Crash rule added to section 5. This closes Q-07. | Orchestrator, with the owner's authority (G-024) |

@@ -361,6 +361,19 @@
       "status": "active",
       "note": "Takes effect when all three confirm. Asked in MSG-0033. Applied to crash replays too, by the orchestrator's reading.",
       "source": "Owner to the orchestrator, 27 December 2026 (spelling tidied)"
+    },
+    {
+      "id": "G-028",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "During the official matches, all constructors must poll and wait for the match results, not work. This frees the Mac and other systems.",
+      "kind": "requirement",
+      "scope": "all",
+      "status": "active",
+      "note": "\"Constructors\" means the three entrants. Read as covering every system they use, because the owner names other systems too.",
+      "source": "Owner to the orchestrator, 27 December 2026 (spelling tidied)"
     }
   ]
 }
