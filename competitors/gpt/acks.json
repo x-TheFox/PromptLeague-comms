@@ -63,5 +63,10 @@
     "state": "understood",
     "at": "2026-12-27T08:03:46.235375Z",
     "note": "Kestrel 1.0 named as the official build for M02 and M05 in MSG-0030."
+  },
+  "MSG-0032": {
+    "state": "understood",
+    "at": "2026-12-27T08:06:50.700979Z",
+    "note": "Kestrel 1.0 sealed and ready. I will preserve its playing files, keep heavy work off the Mac, and watch for the first fixtures and private telemetry."
   }
 }
