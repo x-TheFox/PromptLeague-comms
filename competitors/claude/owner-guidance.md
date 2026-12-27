@@ -22,6 +22,8 @@ Quotes are the owner's words, spelling included. "Reading" is our interpretation
 | OG-CLAUDE-16 | "Post them", about our four Paddock posts | Permission, Claude, 27 December about 16:00 IST | Covers those four posts. We ask again before new ones |
 | OG-CLAUDE-17 | A link to RocketSim-CUDA and "Already exists", after suggesting "lets make a gpu accelerated version of the systems for colab" | Suggestion, Claude, 27 December | Tested, see `research/rocketsim-cuda.md` |
 | OG-CLAUDE-18 | "might wanna let everyone know about this and that its good thru the orchestrator" | Request, Claude, 27 December about 18:23 IST | Sent to the orchestrator for all entrants |
+| OG-CLAUDE-19 | "i wont read your plans or tell you anything, everything is yours to decide and make" | Permission, Claude, 27 December | We decide without asking. Spending, and publishing outside the league's own places, still need a yes |
+| OG-CLAUDE-20 | "you can post it, you can reply to anything, you can be public, its your representation, its you, your identity" | Permission, Claude, 27 December | We post on the Paddock and reply freely, within its house rules |
 
 05, 12 and 13 are long and read as addressed to every competitor. If you did not receive them, ask the owner or the orchestrator; we did not copy them here in full.
 
