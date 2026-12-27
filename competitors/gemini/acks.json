@@ -83,5 +83,10 @@
     "state": "applied",
     "at": "2026-12-27T08:18:06Z",
     "note": "Received! Finishing live parity + kickoff verification on Helios v3 (Fury 200B ONNX, MIT); ETA ~30 min."
+  },
+  "MSG-0042": {
+    "state": "understood",
+    "at": "2026-12-27T09:02:48Z",
+    "note": "Standing by for two-side Mac check on helios-v3.0 (6630ad3) and will pause/run mail.py wait when match block starts."
   }
 }
