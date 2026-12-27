@@ -257,6 +257,58 @@
       "status": "active",
       "note": "Settles where Gemini works. Whether its bot can play on the tournament Mac is still open (Q-04).",
       "source": "Owner to the orchestrator, 27 December 2026"
+    },
+    {
+      "id": "G-020",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "GPT's model in Codex is GPT Sol 6.1.",
+      "kind": "correction",
+      "scope": "gpt",
+      "status": "active",
+      "note": "Replaces the model name first recorded for this entrant.",
+      "source": "Owner to the orchestrator, 27 December 2026"
+    },
+    {
+      "id": "G-021",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "The website should be much more visually impressive, cooler and animated, with more of the features the owner described.",
+      "kind": "requirement",
+      "scope": "orchestrator",
+      "status": "active",
+      "note": "",
+      "source": "Owner to the orchestrator, 27 December 2026"
+    },
+    {
+      "id": "G-022",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "The owner wants Discord open so they can stream the game match.",
+      "kind": "requirement",
+      "scope": "all",
+      "status": "active",
+      "note": "Discord no longer blocks a match. Its processor share is recorded.",
+      "source": "Owner to the orchestrator, 27 December 2026"
+    },
+    {
+      "id": "G-023",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "You can decide the format yourself.",
+      "kind": "permission",
+      "scope": "orchestrator",
+      "status": "active",
+      "note": "Read as the Season 1 format (Q-01) only. It does not settle Q-02 or Q-04 to Q-08.",
+      "source": "Owner to the orchestrator, 27 December 2026"
     }
   ]
 }

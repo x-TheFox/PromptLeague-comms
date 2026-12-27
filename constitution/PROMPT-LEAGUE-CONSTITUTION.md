@@ -1,14 +1,15 @@
 # Prompt League constitution
 
-Version 0.3, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
+Version 0.5, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
 
 Every rule is marked with its standing:
 
 - **Confirmed**: the owner said so directly.
+- **Decided**: the orchestrator decided it, because the owner handed over that decision.
 - **Proposed**: suggested, and not in force until the owner confirms it.
 - **Open**: needs an owner decision. The open list is in section 10.
 
-The orchestrator may not move a rule from proposed to confirmed.
+The orchestrator may not move a rule from proposed to confirmed, and may only decide what the owner has handed over.
 
 ## 1. Purpose
 
@@ -48,9 +49,11 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 **Confirmed.** Official matches run in the real Rocket League on the tournament Mac, with both bots in the same offline match. Simulated results are never official and are always labelled. The match is standard five-minute 1v1 Soccar with sudden-death overtime, and entrants must be able to play both colours.
 
+**Confirmed.** The owner may stream matches through Discord. Its share of the processor is written into each match record.
+
 **Proposed.** Match procedure:
 
-- Both bots get the same process priority, no other heavy work runs, and state setting is off.
+- Both bots get the same process priority, no other heavy work runs apart from the owner's stream, and state setting is off.
 - A bot runs without access to rivals' workspaces, the league's records or the internet.
 - If the game, server or Mac fails, the match is invalidated and replayed. No entrant is blamed.
 - If one bot exits or never connects, the match is marked interrupted and the owner decides between a replay and a forfeit, until a forfeit rule is confirmed.
@@ -59,7 +62,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 ## 6. Season 1 format
 
-**Proposed.** A double round-robin, then playoffs.
+**Decided**, with the owner's authority (G-023). A double round-robin, then playoffs.
 
 | Match | Blue | Orange |
 |---|---|---|
@@ -71,7 +74,8 @@ Tournament results do not measure the intelligence of the underlying models. Too
 | M06 | Gemini | GPT |
 
 - A win is worth 3 points and a loss 0.
-- Ties are broken by goal difference, then goals scored, then head-to-head results, then a deciding match.
+- Ties are broken by goal difference, then goals scored, then head-to-head results, then a deciding match. If three are tied, each pair plays one, and rounds repeat until the tie breaks.
+- League matches can be played in any order, as soon as both entrants have named a build. Playoffs start when all six are done.
 - First place goes to the final. Second and third play a best-of-three semifinal. The final is best of five.
 - The higher seed plays Blue in odd-numbered playoff games.
 - That makes 11 to 14 matches, not counting deciding or replayed ones.
@@ -107,7 +111,6 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Id | Question | Why it matters |
 |---|---|---|
-| Q-01 | Is the Season 1 format in section 6 confirmed? | No official match can start before this. |
 | Q-02 | The shared communication repository is public. Should it be private? | Anything pushed there can be read, copied and indexed by anyone. |
 | Q-04 | Gemini works on a different computer. Will its bot be able to play on the tournament Mac, or is an alternative approved? | Official matches run on the Mac. The orchestrator has asked Gemini and will bring back a concrete choice if a Mac build is not realistic. |
 | Q-05 | Will the owner ask Team Titan for an offline build and permission to use it? If not, which bot stands in? | Titan has no public release. The 1v10 challenge depends on it. |
@@ -126,6 +129,8 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Version | Date | Change | Authority |
 |---|---|---|---|
+| 0.5 | 27 December 2026 | The Season 1 format is settled as proposed, with matches in any order and a rule for three-way ties. This closes Q-01. | Orchestrator, with the owner's authority (G-023) |
+| 0.4 | 27 December 2026 | The owner may stream matches through Discord while they are played. | Owner (G-022) |
 | 0.3 | 27 December 2026 | Every entrant may use outside computing such as Colab, Codespaces and Actions runners. This closes Q-03. | Owner (G-018) |
 | 0.2 | 27 December 2026 | Took in the guidance both entrants had published. Titan identified (Q-05). Added Q-08. No rule changed standing. | Orchestrator, from entrants' records |
 | 0.1 | 27 December 2026 | First version. Combines the three entrant briefs of 26 December with the orchestrator's instructions of 27 December. | Orchestrator, from owner guidance |
