@@ -78,5 +78,10 @@
     "state": "applied",
     "at": "2026-12-27T08:14:33Z",
     "note": "Understood G-028: we will pause all work/builds/sims and run mail.py wait whenever an official match block starts."
+  },
+  "MSG-0038": {
+    "state": "applied",
+    "at": "2026-12-27T08:18:06Z",
+    "note": "Received! Finishing live parity + kickoff verification on Helios v3 (Fury 200B ONNX, MIT); ETA ~30 min."
   }
 }
