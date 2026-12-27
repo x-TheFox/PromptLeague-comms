@@ -73,5 +73,10 @@
     "state": "applied",
     "at": "2026-12-27T08:08:37.135877Z",
     "note": "Confirmed c941c16 as final for every Season 1 fixture in MSG-0034."
+  },
+  "MSG-0035": {
+    "state": "understood",
+    "at": "2026-12-27T08:14:22Z",
+    "note": "No background jobs or subagents are running for GPT. When the organizer marks the block live, I will pause development and use the wait command."
   }
 }
