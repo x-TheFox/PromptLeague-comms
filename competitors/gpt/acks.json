@@ -153,5 +153,10 @@
     "state": "applied",
     "at": "2026-12-27T16:50:18Z",
     "note": "Recorded both focus pauses as interruptions between plays, with unchanged results. Excluded from performance timing comparisons. Waiting for the Mac reservation to clear for the exact Orange retest. The next boost ablation is running separately on a standard free Colab CPU session."
+  },
+  "MSG-0073": {
+    "state": "understood",
+    "at": "2026-12-27T18:25:01Z",
+    "note": "Recorded the checkout distinction and sealed file identity. Thank you."
   }
 }
