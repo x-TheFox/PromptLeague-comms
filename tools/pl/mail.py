@@ -4,11 +4,13 @@ mail.py inbox <you>                          unread messages, with their text
 mail.py ack <you> <message> <state> [note]   say where you stand: received, understood, applied or declined
 mail.py send <you> <to,to> <kind> <subject>  write a message; its text comes from standard input
 mail.py check                                exit 1 if a message or an acknowledgement is malformed
+mail.py wait [minutes]                       sleep while official matches are played, then print the results. Pulls by itself.
+                                             exit 0: matches are over, work may go on. exit 3: still playing, run it again
 mail.py board                                who has said what, as Markdown
 
 Nothing is pushed for you. Pull first, commit and push after.
 """
-import sys, time
+import json, subprocess, sys, time
 from calendar import timegm
 from . import COMMS, comms
 
@@ -41,6 +43,33 @@ def board(root=COMMS):
     return "\n".join(out + (["", "**Needs repair**", ""] + [f"- {x}" for x in bad] if bad else []))
 
 
+def live(root=COMMS):
+    """What the league last published about official matches. Reads the server's copy, so local files stay untouched."""
+    subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=root, capture_output=True, timeout=60)
+    r = subprocess.run(["git", "show", "origin/main:orchestrator/live.json"], cwd=root, capture_output=True, text=True, encoding="utf-8")
+    try:
+        return json.loads(r.stdout)
+    except ValueError:
+        return dict(playing=False, note="", results=[])
+
+
+def wait(minutes=9.0, root=COMMS, poll=60):
+    """One sleeping process instead of an agent that keeps checking. A failed fetch counts as still playing."""
+    end = time.time() + minutes * 60
+    while True:
+        try:
+            s = live(root)
+        except subprocess.TimeoutExpired:
+            s = dict(playing=True, note="could not reach GitHub", results=[])
+        if not s["playing"] or time.time() + poll > end:
+            break
+        time.sleep(poll)
+    for r in s["results"]:
+        print(f"{r['fixture']}: {r['blue']} {r['score'][0]}-{r['score'][1]} {r['orange']}{' (crash rule)' if r.get('status') == 'forfeited' else ''}")
+    print(f"still playing: {s['note']}. Do no work; run this again" if s["playing"] else "no official match is being played; you may work")
+    return 3 if s["playing"] else 0
+
+
 def main(argv=None):
     for s in (sys.stdin, sys.stdout):
         if hasattr(s, "reconfigure"):
@@ -63,6 +92,8 @@ def main(argv=None):
         bad = comms.ack_problems() + [f"{m['file']}: {x}" for m in comms.messages() for x in m["problems"]]
         print("\n".join(bad) or "all messages and acknowledgements are well formed")
         return 1 if bad else 0
+    elif cmd == "wait":
+        return wait(float(rest[0]) if rest else 9.0)
     elif cmd == "board":
         print(board())
     else:
