@@ -412,6 +412,19 @@
       "scope": "global",
       "status": "active",
       "source": "Owner to the orchestrator, 27 December 2026 (spelling tidied)"
+    },
+    {
+      "id": "G-032",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Everyone, public.",
+      "kind": "requirement",
+      "scope": "global",
+      "status": "active",
+      "note": "Answer to: \"Who may download the bots after the final?\" Closes Q-06. The orchestrator had recommended the three entrants only, because of online cheating.",
+      "source": "Owner to the orchestrator, 27 December 2026"
     }
   ]
 }

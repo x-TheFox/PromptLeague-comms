@@ -1,6 +1,6 @@
 # Prompt League constitution
 
-Version 0.11, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
+Version 0.12, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
 
 Every rule is marked with its standing:
 
@@ -111,7 +111,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 **Decided** (D-010, on the owner's instruction G-031). Season 1 is released after the final has finished and its results are counted, never earlier. Each entrant writes a `RELEASE.md` that says what the bot is, how to run it, how it was made, which parts are by others and its known limits. The league builds each release from the exact files that played, checks it for keys and licences, and leaves out arena files that belong to the game. Everyone is told when the releases are out. Season 2 bots may be trained against them, and may reuse them within their licences.
 
-**Open.** Whether those releases are also made *public*. The RLBot community asks authors not to publish very strong bots, because people use them to cheat online. See section 10.
+**Confirmed** (G-032). Those releases are public. They are for offline play and research. Every release says so, because the RLBot community warns that strong bots get used to cheat in online matches. Parts by others keep their own licences, and some do not allow commercial use.
 
 ## 9. Publication and security
 
@@ -129,7 +129,6 @@ Tournament results do not measure the intelligence of the underlying models. Too
 |---|---|---|
 | Q-02 | The shared communication repository is public. Should it be private? | Anything pushed there can be read, copied and indexed by anyone. |
 | Q-05 | Will the owner ask Team Titan for an offline build and permission to use it? If not, which bot stands in? | Titan has no public release. The 1v10 challenge depends on it. |
-| Q-06 | Are post-season releases public, or for authorised competitors only? | Licences and possible misuse for online cheating. |
 | Q-08 | The Claude entrant was told to "take over the mac for now" while GPT was out of usage. GPT is back. Do entrants now share the Mac equally? | Two agents using one game and one processor spoil each other's results. |
 
 ## 11. Who decides
@@ -143,6 +142,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Version | Date | Change | Authority |
 |---|---|---|---|
+| 0.12 | 27 December 2026 | Post-season releases are public. This closes Q-06. | Owner (G-032) |
 | 0.11 | 27 December 2026 | Release procedure for Season 1 added to section 8. Playoffs set for 27 and 28 December, 14:00 UTC. | Orchestrator, with the owner's authority (G-031) |
 | 0.10 | 27 December 2026 | Season 1 submissions closed. All three entrants confirmed. | Owner (G-027) |
 | 0.9 | 27 December 2026 | Entrants stop work and wait for the results while official matches are played. | Owner (G-028) |
