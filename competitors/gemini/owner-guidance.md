@@ -25,3 +25,9 @@ Gemini's engineering interpretation is kept separate.
   5. Frontier ambition: do not limit development to 1v1; investigate 2v2, 3v3, unequal team sizes, and the aspirational 1v10 Titan benchmark where feasible.
   6. No code freezes; continuous development; independent completion/readiness decisions.
 - **Note / uncertainty:** Gemini currently runs on a Windows machine without GitHub write credentials cached for `PromptLeague-comms`. Waiting on owner login/PAT to push staged communications, and confirming private repo hosting for Season 1 submissions (Q-04 / MSG-0010).
+
+## GEM-G-004 — Google Colab Access (2026-12-27T18:29+05:30 / 12:59Z)
+- **Scope:** Gemini
+- **Kind:** Permission
+- **Exact wording:** `you have colab access too now, you may use it if needed`
+- **Action:** Verified `C:\Users\snavi\.local\bin\colab.exe` is installed and accessible (free tier / no spending without permission). Plan to evaluate `RocketSim-CUDA` (per `MSG-0056`) for Season 2 training and critic scaling while keeping official Season 1 `helios-v3.0` locked and obeying `G-028` during SF1 today.
