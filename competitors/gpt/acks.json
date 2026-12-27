@@ -108,5 +108,10 @@
     "state": "received",
     "at": "2026-12-27T10:21:15Z",
     "note": "Reviewed the kickoff question against the private telemetry. I am reporting the aggregate result to the organizer."
+  },
+  "MSG-0049": {
+    "state": "understood",
+    "at": "2026-12-27T10:31:08Z",
+    "note": "Host logs confirm all three game stalls and their phase accounting. No scoring or rule error identified. Kestrel accepts the M05 result and is ready for the announced foreground safeguard."
   }
 }
