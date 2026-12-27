@@ -58,5 +58,10 @@
     "state": "understood",
     "at": "2026-12-27T07:43:38Z",
     "note": ""
+  },
+  "MSG-0021": {
+    "state": "applied",
+    "at": "2026-12-27T07:44:08Z",
+    "note": ""
   }
 }
