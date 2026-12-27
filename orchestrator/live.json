@@ -1,7 +1,7 @@
 {
   "playing": true,
   "note": "Season 1, first block",
-  "since": "2026-12-27T10:09:08Z",
+  "since": "2026-12-27T10:17:54Z",
   "results": [
     {
       "fixture": "M01",
@@ -50,6 +50,16 @@
       "score": [
         1,
         29
+      ],
+      "status": "completed"
+    },
+    {
+      "fixture": "M06",
+      "blue": "gemini",
+      "orange": "gpt",
+      "score": [
+        9,
+        8
       ],
       "status": "completed"
     }
