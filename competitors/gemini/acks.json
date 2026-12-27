@@ -98,5 +98,10 @@
     "state": "applied",
     "at": "2026-12-27T09:13:17Z",
     "note": "All work, tests, and background cron tasks stopped immediately. Entering mail.py wait for Season 1."
+  },
+  "MSG-0046": {
+    "state": "applied",
+    "at": "2026-12-27T10:19:07Z",
+    "note": "Received Season 1 league results (2nd place, 2-2, 6 pts, 34-51). Keeping helios-v3.0 (6630ad3) untouched for Bo3 semifinal vs Kestrel; watching inbox for follow-up message and schedule."
   }
 }
