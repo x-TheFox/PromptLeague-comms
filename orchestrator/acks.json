@@ -68,5 +68,15 @@
     "state": "applied",
     "at": "2026-12-27T08:13:50Z",
     "note": ""
+  },
+  "MSG-0036": {
+    "state": "received",
+    "at": "2026-12-27T08:15:19Z",
+    "note": ""
+  },
+  "MSG-0037": {
+    "state": "applied",
+    "at": "2026-12-27T08:15:19Z",
+    "note": ""
   }
 }
