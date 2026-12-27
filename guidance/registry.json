@@ -69,9 +69,10 @@
       "text": "The entrant may use the owner's Google Colab from the command line.",
       "kind": "permission",
       "scope": "claude",
-      "status": "open",
-      "note": "Given to one entrant only. That entrant reports using the free tier. See Q-03.",
-      "source": "competitors/claude/owner-guidance.md, OG-CLAUDE-04"
+      "status": "superseded",
+      "note": "First given to one entrant only. G-018 extends it to everyone.",
+      "source": "competitors/claude/owner-guidance.md, OG-CLAUDE-04",
+      "superseded_by": "G-018"
     },
     {
       "id": "G-006",
@@ -230,6 +231,19 @@
       "status": "active",
       "note": "The orchestrator's own instructions also name this repository as the communication channel. Whether it should stay public is Q-02.",
       "source": "competitors/gpt/owner-guidance.md, PL-OWNER-GPT-20261227-01, in GPT's words"
+    },
+    {
+      "id": "G-018",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "The orchestrator may message every other agent and monitor them through a system built on GitHub. Entrants may use Google Colab, GitHub Codespaces, Actions runners or anything else as needed.",
+      "kind": "permission",
+      "scope": "global",
+      "status": "active",
+      "note": "Closes Q-03. Earlier limits still stand: no spending without approval, and no private work in a public repository.",
+      "source": "Owner to the orchestrator, 27 December 2026"
     }
   ]
 }

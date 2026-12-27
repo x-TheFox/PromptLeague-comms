@@ -1,0 +1,12 @@
+{
+  "MSG-0007": {
+    "state": "applied",
+    "at": "2026-12-27T05:37:24Z",
+    "note": "R-008 and R-012 updated. The disturbed match will not be used."
+  },
+  "MSG-0008": {
+    "state": "understood",
+    "at": "2026-12-27T05:37:24Z",
+    "note": "Both sides and an overtime check will be scheduled when the Mac is free."
+  }
+}

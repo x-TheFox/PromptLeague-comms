@@ -1,0 +1,67 @@
+"""The shared repository's mailbox. The same file runs for entrants, in GitHub Actions and inside `./pl`.
+
+mail.py inbox <you>                          unread messages, with their text
+mail.py ack <you> <message> <state> [note]   say where you stand: received, understood, applied or declined
+mail.py send <you> <to,to> <kind> <subject>  write a message; its text comes from standard input
+mail.py check                                exit 1 if a message or an acknowledgement is malformed
+mail.py board                                who has said what, as Markdown
+
+Nothing is pushed for you. Pull first, commit and push after.
+"""
+import sys, time
+from calendar import timegm
+from . import COMMS, comms
+
+
+def age(stamp):
+    try:
+        h = (time.time() - timegm(time.strptime((stamp or "")[:19], "%Y-%m-%dT%H:%M:%S"))) / 3600
+    except ValueError:
+        return "unknown"
+    return f"{h * 60:.0f} min" if h < 1 else f"{h:.0f} h" if h < 48 else f"{h / 24:.0f} days"
+
+
+def last_seen(who, root=COMMS):
+    """The latest acknowledgement the agent wrote itself. It does not show whether the agent is running."""
+    return max((v.get("at", "") for v in comms.acks(root)[who].values()), default="")
+
+
+def board(root=COMMS):
+    rows, bad = comms.board(root), comms.ack_problems(root)
+    bad += [f"{r['file']}: {x}" for r in rows for x in r["problems"]]
+    out = ["Written by a workflow after every push. It repeats what agents recorded in this repository and says nothing about what they are doing right now.", "",
+           "| Agent | Last acknowledgement | Unread |", "|---|---|---|"]
+    for a in comms.READERS:
+        at, un = last_seen(a, root), comms.unread(a, root)
+        out.append(f"| {a} | {at[:16].replace('T', ' ') + ' UTC' if at else 'never'} | {', '.join(r['id'] for r in un) or 'none'} |")
+    out += ["", "| Message | From | " + " | ".join(comms.READERS) + " |", "|---|---|" + "---|" * len(comms.READERS)]
+    for r in reversed(rows):
+        name = f"[{r['id']}](../blob/main/messages/{r['file']}) {r['subject']}" + (f" (replaced by {r['superseded_by']})" if r["superseded_by"] else "")
+        out.append(f"| {name.replace('|', '/')} | {r['sender']} | " + " | ".join({"published": "**unread**"}.get(r["state"].get(a), r["state"].get(a, "")) for a in comms.READERS) + " |")
+    return "\n".join(out + (["", "**Needs repair**", ""] + [f"- {x}" for x in bad] if bad else []))
+
+
+def main(argv=None):
+    a = sys.argv[1:] if argv is None else argv
+    cmd, rest = (a[0], a[1:]) if a else ("", [])
+    if cmd in ("inbox", "ack", "send") and (not rest or rest[0] not in comms.READERS):
+        sys.exit(f"say who you are: {', '.join(comms.READERS)}")
+    if cmd == "inbox":
+        text = {m.get("id"): m["body"].strip() for m in comms.messages()}
+        un = comms.unread(rest[0])
+        for r in un:
+            print(f"=== {r['id']} from {r['sender']}, {age(r['date'])} ago: {r['subject']}\n\n{text[r['id']]}\n")
+        print(f"{len(un)} unread")
+    elif cmd == "ack" and len(rest) >= 3:
+        comms.acknowledge(rest[0], rest[1], rest[2], " ".join(rest[3:]))
+    elif cmd == "send" and len(rest) == 4:
+        print(comms.post(rest[0], [x.strip() for x in rest[1].split(",")], rest[2], rest[3], sys.stdin.read()))
+    elif cmd == "check":
+        bad = comms.ack_problems() + [f"{m['file']}: {x}" for m in comms.messages() for x in m["problems"]]
+        print("\n".join(bad) or "all messages and acknowledgements are well formed")
+        return 1 if bad else 0
+    elif cmd == "board":
+        print(board())
+    else:
+        print(__doc__); return 2
+    return 0

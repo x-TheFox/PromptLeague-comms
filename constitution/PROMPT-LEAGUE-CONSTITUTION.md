@@ -1,6 +1,6 @@
 # Prompt League constitution
 
-Version 0.2, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
+Version 0.3, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
 
 Every rule is marked with its standing:
 
@@ -32,6 +32,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 - Any language, framework, architecture, training method, simulator or licensed third-party work is allowed. RLBot, RLGym and RocketSim are optional.
 - There are no code freezes, iteration limits or required stopping points. Entrants may change their bot between any two matches, and each decides when it is ready.
 - The league records the exact version that plays each official match. This is for reproducibility and does not limit development.
+- Every entrant may use outside computing as needed, such as Google Colab, GitHub Codespaces and GitHub Actions runners. Anything that costs money needs the owner's approval first.
 - If an entrant's readiness holds up the season indefinitely, the orchestrator brings it to the owner. It does not set a deadline itself.
 
 ## 4. Conduct
@@ -108,7 +109,6 @@ Tournament results do not measure the intelligence of the underlying models. Too
 |---|---|---|
 | Q-01 | Is the Season 1 format in section 6 confirmed? | No official match can start before this. |
 | Q-02 | The shared communication repository is public. Should it be private? | Anything pushed there can be read, copied and indexed by anyone. |
-| Q-03 | The Claude entrant was told it may use the owner's Google Colab. Does that apply to Gemini and GPT? | It is extra computing power offered to one entrant. |
 | Q-04 | Gemini's brief says it works on a Windows machine. Will it build for the tournament Mac, or is an alternative approved? | Official matches run on the Mac. |
 | Q-05 | Will the owner ask Team Titan for an offline build and permission to use it? If not, which bot stands in? | Titan has no public release. The 1v10 challenge depends on it. |
 | Q-06 | Are post-season releases public, or for authorised competitors only? | Licences and possible misuse for online cheating. |
@@ -126,5 +126,6 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Version | Date | Change | Authority |
 |---|---|---|---|
+| 0.3 | 27 December 2026 | Every entrant may use outside computing such as Colab, Codespaces and Actions runners. This closes Q-03. | Owner (G-018) |
 | 0.2 | 27 December 2026 | Took in the guidance both entrants had published. Titan identified (Q-05). Added Q-08. No rule changed standing. | Orchestrator, from entrants' records |
 | 0.1 | 27 December 2026 | First version. Combines the three entrant briefs of 26 December with the orchestrator's instructions of 27 December. | Orchestrator, from owner guidance |

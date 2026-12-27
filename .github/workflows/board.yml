@@ -1,0 +1,33 @@
+# Checks messages and keeps the "Status board" issue current. It reads this repository and edits one issue, nothing else.
+name: Status board
+on:
+  push:
+    branches: [main]
+    paths: ["messages/**", "competitors/**", "orchestrator/**", "tools/**", ".github/workflows/board.yml"]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: board
+  cancel-in-progress: true
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 tools/mail.py board | tee board.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          n=$(gh issue list --state open --author "app/github-actions" --json number,title --jq '[.[] | select(.title == "Status board")][0].number // empty')
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file board.md; else gh issue create --title "Status board" --body-file board.md; fi
+      - run: python3 tools/mail.py check

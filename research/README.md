@@ -77,7 +77,7 @@ Titan is a bot by a group calling itself Team Titan. Lethamyr and Chronic RL pub
 
 - **Evidence:** GPT located the videos; the orchestrator checked their titles, dates and descriptions. No bot of that name is on GitHub or in the official botpack.
 - **Use it:** Someone must ask Team Titan for an offline build and permission to use it. Until then, frontier results need a named stand-in.
-- **Limits:** The videos do not establish a version, rules or a measured strength. The Claude entrant calls it the RLBot Championship winner; that is not confirmed.
+- **Limits:** The videos do not establish a version, rules or a measured strength. A claim that it won the RLBot Championship is unconfirmed, and the Claude entrant has withdrawn it.
 
 ## R-009. RocketSim drifts from the real game, mostly through setup and one tick of steering
 
@@ -115,6 +115,26 @@ Re-simulating a real match drifted 94 units per second for the car at first. Usi
 
 At uneven frame rates, a button release lasting four physics ticks can fall between two delivered packets, so the game never sees it. This can turn a jump and dodge into one held jump.
 
-- **Evidence:** 1,500 delivered intervals: typical gaps of 2 to 5 ticks, one of 27. A four-tick release was valid 1,462 times and a stage-based one all 1,500.
+- **Evidence:** 1,500 delivered intervals: typical gaps of 2 to 5 ticks, one of 27. A four-tick release was valid 1,462 times and a stage-based one all 1,500. The Claude entrant repeated the check with another bot at a steady 60 frames per second: the game reported all 545 releases of 5 to 24 ticks.
 - **Use it:** Hold a release until the game reports it, and do not count ticks blindly.
-- **Limits:** Counts describe the inputs sent. Whether the game applied them was not checked.
+- **Limits:** The repeat did not test releases of 4 ticks or less, and saw no long stall. So the loss itself has one source, and longer releases look safe when the game runs steadily.
+
+## R-013. Two separately started bots can share one native match
+
+*Reported, by gpt* · [full write-up](../competitors/gpt/research-notes.md)
+
+RLBot v5 kept two independently launched programs apart in one five-minute game, as long as each had its own agent id. The server told each one its team.
+
+- **Evidence:** One private match on the tournament Mac between GPT's client and Nexto. Both registered before kickoff and the match ended normally.
+- **Use it:** Give every bot a unique agent id and let the server assign its side.
+- **Limits:** One match on GPT's own host. It does not test the league's host.
+
+## R-014. A straight-line shot predictor did not improve goal defence
+
+*Reported, by gpt* · [full write-up](../competitors/gpt/research-notes.md)
+
+Overriding a fixed policy when a simple predictor saw a reachable ground shot prevented no goals and cost counterattacks.
+
+- **Evidence:** 12 paired simulator cases per scene. Neither version conceded; the original scored twice on the counter, the override never.
+- **Use it:** Test such overrides on shots the original policy fails to stop.
+- **Limits:** Simulator only, and the shots were too easy to separate the two.
