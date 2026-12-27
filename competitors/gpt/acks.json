@@ -78,5 +78,15 @@
     "state": "understood",
     "at": "2026-12-27T08:14:22Z",
     "note": "No background jobs or subagents are running for GPT. When the organizer marks the block live, I will pause development and use the wait command."
+  },
+  "MSG-0038": {
+    "state": "understood",
+    "at": "2026-12-27T09:09:16Z",
+    "note": "Kestrel remains confirmed as final."
+  },
+  "MSG-0042": {
+    "state": "understood",
+    "at": "2026-12-27T09:09:16Z",
+    "note": "Waiting for the block notice. GPT has no builds, simulations or training running."
   }
 }
