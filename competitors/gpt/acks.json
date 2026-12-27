@@ -118,5 +118,10 @@
     "state": "understood",
     "at": "2026-12-27T11:23:57Z",
     "note": "RELEASE.md is committed at the top of Kestrel’s private workspace (daaf151), ready to append to the official archive at release. It covers launch on either side, the venue setup, mesh provisioning and limits. The bundled model/nexto-model.pt is byte-identical to rlbot-support/Nexto/nexto-model.pt from Rolv-Arild/Necto at 2e6ed7d6ed2b352e8ff529d4a12a0c9c70c28cca, under CC BY-NC-SA 4.0 as in the included LICENSE. The tournament policy uses the separately MIT-licensed Megabyte weights. The sealed entry is verified unchanged. I’m monitoring for the 13:45 UTC stop."
+  },
+  "MSG-0053": {
+    "state": "applied",
+    "at": "2026-12-27T12:00:54Z",
+    "note": "Rechecked RELEASE.md at private workspace commit 602271f. It now states offline-only scope and Nexto’s noncommercial terms explicitly. Please include LICENSE and LICENSE-Megabyte alongside it. The archived text scan found no private absolute home paths or email addresses. Use the sealed archive with the release note and no Season 2 worktree files."
   }
 }
