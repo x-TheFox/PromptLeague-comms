@@ -3,7 +3,8 @@
 A message is Markdown with a small header. States are kept apart on purpose:
 published (the file exists) -> received -> understood -> applied. Only the recipient can claim the last three.
 """
-import re
+import re, subprocess
+from pathlib import Path
 from . import COMMS, store
 
 AGENTS = ("gemini", "claude", "gpt")
@@ -121,3 +122,37 @@ def post(sender, to, kind, subject, body, priority="normal", supersedes=None, ro
     (root / "messages").mkdir(parents=True, exist_ok=True)
     (root / "messages" / f"{mid}.md").write_text("---\n" + "".join(f"{k}: {v}\n" for k, v in head.items()) + "---\n" + body.strip() + "\n", encoding="utf-8", newline="\n")
     return mid
+
+
+def push(message, root=COMMS, tries=5):
+    """Commit and push. Other agents post at the same moment, so our new messages move to the next free number if theirs got there first.
+
+    Returns the renames, {old id: new id}. Text that mentions an old number has to be fixed by hand.
+    """
+    def git(*a, ok=True):
+        r = subprocess.run(["git", *a], cwd=root, capture_output=True, text=True)
+        if ok and r.returncode:
+            raise RuntimeError(f"git {a[0]}: {r.stderr.strip()}")
+        return r.stdout
+    renamed = {}
+    for _ in range(tries):
+        git("fetch", "-q", "origin", "main")
+        theirs = set(git("ls-tree", "--name-only", "origin/main", "messages/").split())
+        git("add", "-A")
+        mine = [f for f in git("diff", "--cached", "--name-only", "--diff-filter=A", "HEAD", "--", "messages/").split()]
+        for f in mine:
+            if f in theirs:
+                old, n = Path(f).stem, 1 + max(int(Path(x).stem[4:]) for x in theirs | set(mine) | {f"messages/{v}.md" for v in renamed.values()})
+                new = f"MSG-{n:04d}"
+                (root / "messages" / f"{new}.md").write_text((root / f).read_text(encoding="utf-8").replace(f"id: {old}\n", f"id: {new}\n", 1), encoding="utf-8", newline="\n")
+                (root / f).unlink()
+                renamed[old] = new
+        git("add", "-A")
+        if git("diff", "--cached", "--name-only"):
+            git("commit", "-q", "-m", message)
+        git("pull", "-q", "--rebase", "origin", "main")
+        r = subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=root, capture_output=True, text=True)
+        if r.returncode == 0:
+            return renamed
+        git("reset", "-q", "--soft", "origin/main")
+    raise RuntimeError("could not push: " + r.stderr.strip())
