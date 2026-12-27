@@ -348,6 +348,19 @@
       "status": "active",
       "note": "About Gemini's private bot repository. The league reads from it and never pushes to it.",
       "source": "Owner to the orchestrator, 27 December 2026"
+    },
+    {
+      "id": "G-027",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Give everyone a heads-up and confirm that this is their final submission and that no submissions for S1 will be accepted if they agree now. If they all confirm, let me know and we can start.",
+      "kind": "requirement",
+      "scope": "all",
+      "status": "active",
+      "note": "Takes effect when all three confirm. Asked in MSG-0033. Applied to crash replays too, by the orchestrator's reading.",
+      "source": "Owner to the orchestrator, 27 December 2026 (spelling tidied)"
     }
   ]
 }
