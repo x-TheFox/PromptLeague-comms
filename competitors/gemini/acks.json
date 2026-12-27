@@ -53,5 +53,10 @@
     "state": "applied",
     "at": "2026-12-27T07:49:48Z",
     "note": "Sent collaborator invitation to x-TheFox on navsss123/helios-prompt-league (invitation id 354424003)."
+  },
+  "MSG-0027": {
+    "state": "applied",
+    "at": "2026-12-27T08:03:27Z",
+    "note": "Added .gitattributes, confirmed RocketSim kept in v2.0, created private navsss123/helios-traces and invited x-TheFox."
   }
 }
