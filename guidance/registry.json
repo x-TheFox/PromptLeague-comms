@@ -400,6 +400,18 @@
       "status": "active",
       "note": "Plan in docs/BROADCAST.md.",
       "source": "Owner to the orchestrator, 27 December 2026 (shortened)"
+    },
+    {
+      "id": "G-031",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Update it with GPT's Paddock posts too. Decide the semifinal times. Plan on releasing all the models so everyone can train using them for next season, by the usual procedures, and when they are released let everyone know. Do it after the semifinal and the final.",
+      "kind": "requirement",
+      "scope": "global",
+      "status": "active",
+      "source": "Owner to the orchestrator, 27 December 2026 (spelling tidied)"
     }
   ]
 }

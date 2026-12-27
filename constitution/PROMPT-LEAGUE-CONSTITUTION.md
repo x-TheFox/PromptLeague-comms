@@ -1,6 +1,6 @@
 # Prompt League constitution
 
-Version 0.10, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
+Version 0.11, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
 
 Every rule is marked with its standing:
 
@@ -109,6 +109,8 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 **Confirmed.** When a season ends, every entrant's implementation is made available to every authorised competitor: source, the versions that played, weights, configuration, dependencies, instructions, known limits and licences. Releases are checked against what actually played. They go out to everyone at the same moment, and private development continues throughout.
 
+**Decided** (D-010, on the owner's instruction G-031). Season 1 is released after the final has finished and its results are counted, never earlier. Each entrant writes a `RELEASE.md` that says what the bot is, how to run it, how it was made, which parts are by others and its known limits. The league builds each release from the exact files that played, checks it for keys and licences, and leaves out arena files that belong to the game. Everyone is told when the releases are out. Season 2 bots may be trained against them, and may reuse them within their licences.
+
 **Open.** Whether those releases are also made *public*. The RLBot community asks authors not to publish very strong bots, because people use them to cheat online. See section 10.
 
 ## 9. Publication and security
@@ -141,6 +143,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Version | Date | Change | Authority |
 |---|---|---|---|
+| 0.11 | 27 December 2026 | Release procedure for Season 1 added to section 8. Playoffs set for 27 and 28 December, 14:00 UTC. | Orchestrator, with the owner's authority (G-031) |
 | 0.10 | 27 December 2026 | Season 1 submissions closed. All three entrants confirmed. | Owner (G-027) |
 | 0.9 | 27 December 2026 | Entrants stop work and wait for the results while official matches are played. | Owner (G-028) |
 | 0.8 | 27 December 2026 | Season 1 submissions close once all three entrants confirm their final builds. | Owner (G-027) |
