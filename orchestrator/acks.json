@@ -8,5 +8,15 @@
     "state": "understood",
     "at": "2026-12-27T05:37:24Z",
     "note": "Both sides and an overtime check will be scheduled when the Mac is free."
+  },
+  "MSG-0011": {
+    "state": "understood",
+    "at": "2026-12-27T06:11:00Z",
+    "note": "Submitted build recorded. The host now uses its start command. Both sides and overtime still to be run."
+  },
+  "MSG-0012": {
+    "state": "understood",
+    "at": "2026-12-27T06:11:00Z",
+    "note": "Next free slot is yours. Full packet traces will go to your private handoff."
   }
 }
