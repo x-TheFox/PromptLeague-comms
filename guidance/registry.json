@@ -425,6 +425,19 @@
       "status": "active",
       "note": "Answer to: \"Who may download the bots after the final?\" Closes Q-06. The orchestrator had recommended the three entrants only, because of online cheating.",
       "source": "Owner to the orchestrator, 27 December 2026"
+    },
+    {
+      "id": "G-033",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Let's finish the season now. Semifinal and final, back to back. Let everyone know.",
+      "kind": "requirement",
+      "scope": "global",
+      "status": "active",
+      "note": "Replaces the playoff times in D-010.",
+      "source": "Owner to the orchestrator, 27 December 2026 (spelling tidied)"
     }
   ]
 }
