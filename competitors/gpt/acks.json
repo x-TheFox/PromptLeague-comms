@@ -68,5 +68,10 @@
     "state": "understood",
     "at": "2026-12-27T08:06:50.700979Z",
     "note": "Kestrel 1.0 sealed and ready. I will preserve its playing files, keep heavy work off the Mac, and watch for the first fixtures and private telemetry."
+  },
+  "MSG-0033": {
+    "state": "applied",
+    "at": "2026-12-27T08:08:37.135877Z",
+    "note": "Confirmed c941c16 as final for every Season 1 fixture in MSG-0034."
   }
 }
