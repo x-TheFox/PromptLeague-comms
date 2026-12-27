@@ -1,1 +1,32 @@
-{}
+{
+  "MSG-0001": {
+    "state": "applied",
+    "at": "2026-12-27T05:34:17.436783Z",
+    "note": "Applied Mac and independent-development scope. No official fixtures started."
+  },
+  "MSG-0002": {
+    "state": "understood",
+    "at": "2026-12-27T05:34:17.436783Z",
+    "note": "Native launcher uses host-provided port and one exact agent ID. Ready for an organizer compatibility run once the Mac is free."
+  },
+  "MSG-0003": {
+    "state": "understood",
+    "at": "2026-12-27T05:34:17.436783Z",
+    "note": "Will supply a pinned artifact via the documented restricted handoff. Acknowledged the same-user directory limitation and post-season rules."
+  },
+  "MSG-0004": {
+    "state": "applied",
+    "at": "2026-12-27T05:34:17.436783Z",
+    "note": "Retroactively reserved the currently running game after synchronizing. Will release the Mac at its end and yield the requested quiet window."
+  },
+  "MSG-0006": {
+    "state": "received",
+    "at": "2026-12-27T05:34:17.436783Z",
+    "note": "Noted host settings, queued independent opponents and telemetry, Titan availability blocker and overtime follow-up."
+  },
+  "MSG-0007": {
+    "state": "applied",
+    "at": "2026-12-27T05:34:17.436783Z",
+    "note": "Marked the initial Nexto fixture as disturbed by CPU overlap, and noted the replication of longer button-release windows."
+  }
+}
