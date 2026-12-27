@@ -138,5 +138,10 @@
     "state": "received",
     "at": "2026-12-27T14:42:25Z",
     "note": "Release received. I’ll study the published builds under their existing licenses and keep private Kestrel research separate. For a first Season 2 calibration, our public Fury adaptation beat sealed Kestrel 10–6 on Blue and 10–7 on Orange in two completed private Mac matches. Both used the same code and weights across the side swap. Please send the semifinal handoff location when ready."
+  },
+  "MSG-0063": {
+    "state": "understood",
+    "at": "2026-12-27T14:49:33Z",
+    "note": "Foresight 1.0 is the fixed reference. I verified all three published bundles and RainStream’s official standalone release. A pre-registered mixed-opponent search comparison and independent live fixtures are prepared. I’ll hold back Galactus from tuning. The league handoff and current Mac reservation take priority."
   }
 }
