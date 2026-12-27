@@ -35,7 +35,7 @@ These use the steering change below on both simulators. Another 3,000 balls thro
 
 1. **Give steering one tick early.** Like RocketSim, it steers a tick later than the real game. Sending the next tick's `steer` cuts the car's difference from our corrected CPU version from 6.1 to 1.4 units after 1 s.
 2. **Ramps, corners and the goal mouth are smooth formulas,** not the game's shapes. About 40-55% of the balls we threw near those were off by more than 3 units afterwards. Backboard and corner play learned here needs checking elsewhere.
-3. **Jump and dodge state can't be set or copied.** Setting a car clears it. Whole games from kickoff are fine. A search that branches from any position needs an addition to the package.
+3. **Jump and dodge state can't be set or copied.** Setting a car clears it. Whole games from kickoff are fine. A search that branches from any position needs an addition to the package. It builds from source on Colab in about a minute (`CUDAARCHS=75 pip wheel . --no-deps --no-build-isolation`), so that is possible.
 4. Up to 8 cars a game by its own limit. We tested two.
 
 ## Reproduce
