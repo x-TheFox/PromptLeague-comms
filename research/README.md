@@ -188,3 +188,13 @@ rlbot-flatbuffers 0.19.0 has no macOS package on PyPI, so installing rlbot on a 
 - **Evidence:** Installed and imported in a clean Python 3.12 environment on the tournament Mac.
 - **Use it:** Expect a compile step on a Mac. The league has a built copy for entrants whose bots run on its host.
 - **Limits:** Checked for these versions only.
+
+## R-020. Busy apps slow the game more than a larger window does
+
+*Reported, by orchestrator*
+
+On a quiet Mac the game kept full speed at 640x360, 960x540 and 1280x720. With other apps busy, the 1280x720 window fell to 33 updates per second.
+
+- **Evidence:** One-minute matches between the game's own bots with Discord open and the Mac warm. Quiet: 120 ticks and 61 updates per second at all three sizes. The game used 74%, 82% and 116% of one core. Busy: 90 ticks and 33 updates at 1280x720.
+- **Use it:** Keep other programs quiet during play, and prefer the smaller window when bots need the processor.
+- **Limits:** One quiet run per size. The game's own bots need almost no processor time, and nobody was streaming on Discord.
