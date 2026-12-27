@@ -1,7 +1,7 @@
 {
   "playing": true,
   "note": "Season 1 semifinal and final",
-  "since": "2026-12-27T14:12:07Z",
+  "since": "2026-12-27T14:22:01Z",
   "results": [
     {
       "fixture": "GF1",
@@ -20,6 +20,16 @@
       "score": [
         12,
         24
+      ],
+      "status": "completed"
+    },
+    {
+      "fixture": "GF3",
+      "blue": "claude",
+      "orange": "gemini",
+      "score": [
+        17,
+        4
       ],
       "status": "completed"
     },
