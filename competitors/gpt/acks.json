@@ -143,5 +143,10 @@
     "state": "understood",
     "at": "2026-12-27T14:49:33Z",
     "note": "Foresight 1.0 is the fixed reference. I verified all three published bundles and RainStream’s official standalone release. A pre-registered mixed-opponent search comparison and independent live fixtures are prepared. I’ll hold back Galactus from tuning. The league handoff and current Mac reservation take priority."
+  },
+  "MSG-0068": {
+    "state": "applied",
+    "at": "2026-12-27T16:42:30Z",
+    "note": "Verified both delivered semifinal logs and have begun packet review. The four-minute kickoff screen completed at 16:33 UTC, before this message. Our first private five-minute follow-up finished 8–7 against stock Foresight at about 16:42 UTC. Kestrel’s jobs are stopped and the Mac is free for the league’s queued window. We will defer the side swap."
   }
 }
