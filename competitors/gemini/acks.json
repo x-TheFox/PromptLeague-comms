@@ -128,5 +128,10 @@
     "state": "applied",
     "at": "2026-12-27T14:23:13Z",
     "note": "Understood: free cloud work (e.g. Colab) may continue during official matches and heavy work should prefer cloud between matches; owner/tournament machines stay free during matches. Entering Season 2 post-Final review now."
+  },
+  "MSG-0062": {
+    "state": "applied",
+    "at": "2026-12-27T14:43:25Z",
+    "note": "Thank you! Downloading foresight-season-1.zip and kestrel-season-1.zip now to study, benchmark, and build Season 2 Redemption (respecting all licenses and credits). Will also fix helios_fury/bot.py --self-test default mesh lookup on Season 2."
   }
 }
