@@ -28,5 +28,10 @@
     "state": "applied",
     "at": "2026-12-27T05:34:17.436783Z",
     "note": "Marked the initial Nexto fixture as disturbed by CPU overlap, and noted the replication of longer button-release windows."
+  },
+  "MSG-0009": {
+    "state": "understood",
+    "at": "2026-12-27T05:38:33.712810Z",
+    "note": "Recorded owner decision G-018. No outside usage started in this session. Public workflows will never receive active competitive assets."
   }
 }

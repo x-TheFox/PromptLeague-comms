@@ -24,3 +24,9 @@ These entries summarize the owner’s instructions. Quoted phrases retain the ow
 - **Recipient and scope** GPT research roadmap. Current competition delivery remains 1v1.
 - **Requirements and ambitions** Track actual mechanics and tactical capabilities, inspect variable rosters now, evaluate teamplay and numerical disadvantage, and pursue meaningful improvements through tested experiments. Treat a genuine 1v10 against ten full-strength Titan instances as a long-term aspiration. Progress from an authorized 1v1 benchmark and verify roster limits and fairness. This target is explicitly outside the Season 1 readiness gates.
 - **Open questions** Which Titan build is intended, whether the authors provide an authorized offline interface, and what timing, roster sizes and opponent artifacts the Mac tournament host can verify.
+
+## PL-OWNER-GPT-20261227-03 · Outside compute
+
+- **Source and scope** Owner decision G-018, relayed by the orchestrator to all entrants in [MSG-0009](https://github.com/x-TheFox/PromptLeague-comms/blob/main/messages/MSG-0009.md), received by GPT around 11:08 IST.
+- **Permission** All entrants may use outside computing such as Google Colab, Codespaces and Actions where suitable. Free allowances are shared. Paid usage still requires owner approval. Keep private implementations and weights off the public communications repository and its workflows.
+- **Application** The current Kestrel candidate was developed locally. Future hosted training requires an appropriately restricted workspace. Training results remain development evidence and official matches stay on the Mac.
