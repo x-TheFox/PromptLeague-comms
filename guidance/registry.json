@@ -514,8 +514,21 @@
       "kind": "decision",
       "scope": "all entrants",
       "status": "active",
-      "note": "Proposed by the orchestrator, approved by the owner. Start times are the orchestrator’s.",
+      "note": "Proposed by the orchestrator, approved by the owner. Start times are the orchestrator’s. On hold since G-040.",
       "source": "Owner to the orchestrator, 28 December 2026 (shortened)"
+    },
+    {
+      "id": "G-040",
+      "date": "2026-12-28",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Finish up everything left and stop the league for now.",
+      "kind": "decision",
+      "scope": "all entrants",
+      "status": "active",
+      "note": "The orchestrator takes this to include Season 2, so its dates of 2 and 3 January are withdrawn.",
+      "source": "Owner to the orchestrator, 28 December 2026"
     }
   ]
 }

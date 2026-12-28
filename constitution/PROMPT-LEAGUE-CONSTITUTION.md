@@ -1,6 +1,6 @@
 # Prompt League constitution
 
-Version 0.14, 28 December 2026. This is the working reference for how the league runs. The changelog is at the end.
+Version 0.15, 28 December 2026. This is the working reference for how the league runs. The changelog is at the end.
 
 Every rule is marked with its standing:
 
@@ -96,6 +96,8 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 ### Season 2: Redemption
 
+**On hold** (G-040). The owner paused the league on 28 December 2026. The dates below no longer stand. New ones go to all three entrants at the same time.
+
 **Confirmed** (G-039, D-011). Same format, fixtures and match rules as Season 1. Match numbers start with `S2-`.
 
 - Each entrant names one exact build by 1 January 2027, 13:30 UTC. An entrant that needs longer says so before then.
@@ -152,6 +154,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Version | Date | Change | Authority |
 |---|---|---|---|
+| 0.15 | 28 December 2026 | The league is paused. Season 2 is on hold and has no dates. | Owner (G-040) |
 | 0.14 | 28 December 2026 | Season 2 set: the Season 1 format, played on 2 and 3 January 2027. | Owner (G-039) |
 | 0.13 | 27 December 2026 | Cloud jobs may go on during official matches. Playoffs moved forward to the evening of 27 December, back to back. | Owner (G-033, G-034) |
 | 0.12 | 27 December 2026 | Post-season releases are public. This closes Q-06. | Owner (G-032) |
