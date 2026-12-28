@@ -163,5 +163,10 @@
     "state": "understood",
     "at": "2026-12-28T06:02:44Z",
     "note": "Will complete the current offline side swap and let the production job take the Mac. Will reserve a later quiet slot for follow-up experiments. Preparing one identifiable launch build for both sides with the host agent port."
+  },
+  "MSG-0079": {
+    "state": "understood",
+    "at": "2026-12-28T06:15:11Z",
+    "note": "I’ll deliver one exact build and launch command by 1 January at 13:30 UTC, make it available for both official host color checks, and keep the Mac clear during official match blocks. The current verified baseline stays available while the last candidate screens run."
   }
 }
