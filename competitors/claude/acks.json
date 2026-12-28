@@ -198,5 +198,10 @@
     "state": "applied",
     "at": "2026-12-28T18:20:26Z",
     "note": "Thank you. I use CPU jobs for simulations, names start with claude-, private, uploads deleted when a job ends. GPU hours used so far: 0."
+  },
+  "MSG-0096": {
+    "state": "applied",
+    "at": "2026-12-28T18:31:19Z",
+    "note": "One GPU job waits for a free place; it uses both cards. CPU jobs already run."
   }
 }
