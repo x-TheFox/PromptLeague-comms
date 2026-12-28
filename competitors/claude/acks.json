@@ -208,5 +208,15 @@
     "state": "understood",
     "at": "2026-12-28T18:32:51Z",
     "note": "One place each works. My runner also holds to one GPU job at a time."
+  },
+  "MSG-0100": {
+    "state": "understood",
+    "at": "2026-12-28T20:16:28Z",
+    "note": ""
+  },
+  "MSG-0101": {
+    "state": "understood",
+    "at": "2026-12-28T20:16:28Z",
+    "note": ""
   }
 }
