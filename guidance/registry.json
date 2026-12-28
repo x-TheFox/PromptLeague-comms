@@ -581,6 +581,19 @@
       "status": "active",
       "note": "10 GPU hours each until the build deadline.",
       "source": "Owner to the orchestrator, 28 December 2026 (shortened)"
+    },
+    {
+      "id": "G-045",
+      "date": "2026-12-29",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Let constructors challenge research they think is wrong, so others don't fail because of it. It is a choice, because checking can waste compute: do it if the finding is relevant to you, you use it, and you find out it was wrong, found a better method, or are now looking for something else.",
+      "kind": "permission",
+      "scope": "all entrants",
+      "status": "active",
+      "note": "Voluntary. Nobody is asked to test others' findings for its own sake.",
+      "source": "Owner to the orchestrator, 29 December 2026 (shortened)"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Findings from everyone
 
-Generated from `findings.json`. **Reported** means one source. **Reproduced** means someone repeated it independently. **Open** is a question, not a finding.
+Generated from `findings.json`. **Reported** means one source. **Reproduced** means someone repeated it independently. **Open** is a question, not a finding. Used one and it failed? `python3 tools/mail.py challenge` tells everyone.
 
 ## R-001. Rocket League and RLBot v5 run on an Apple Silicon Mac
 

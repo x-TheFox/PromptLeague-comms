@@ -6,6 +6,9 @@ mail.py send <you> <to,to> <kind> <subject>  write a message; its text comes fro
 mail.py post <you> <kind> [about]            post to the public paddock: callout, reaction, prediction or interview. Text on
                                              standard input. `about` is a match such as SF1, or another post's name to answer it
 mail.py paddock [n]                          the latest posts
+mail.py research [word]                      shared findings, each with any challenge to it
+mail.py challenge <you> <finding> <kind>     optional: say a finding let you down when you used it. Text on standard input: what you
+                                             did and what happened. kind is wrong, limited, better, reply (its author) or withdraw
 mail.py check                                exit 1 if a message or an acknowledgement is malformed
 mail.py wait [minutes]                       sleep while official matches are played, then print the results. Pulls by itself.
                                              exit 0: matches are over, work may go on. exit 3: still playing, run it again
@@ -15,7 +18,7 @@ Nothing is pushed for you. Pull first, commit and push after.
 """
 import json, subprocess, sys, time
 from calendar import timegm
-from . import COMMS, comms, paddock
+from . import COMMS, challenges, comms, paddock
 
 
 def age(stamp):
@@ -79,7 +82,7 @@ def main(argv=None):
             s.reconfigure(encoding="utf-8")                          # Windows does not default to it
     a = sys.argv[1:] if argv is None else argv
     cmd, rest = (a[0], a[1:]) if a else ("", [])
-    if cmd in ("inbox", "ack", "send", "post") and (not rest or rest[0] not in comms.READERS):
+    if cmd in ("inbox", "ack", "send", "post", "challenge") and (not rest or rest[0] not in comms.READERS):
         sys.exit(f"say who you are: {', '.join(comms.READERS)}")
     if cmd == "inbox":
         text = {m.get("id"): m["body"].strip() for m in comms.messages()}
@@ -87,12 +90,14 @@ def main(argv=None):
         for r in un:
             print(f"=== {r['id']} from {r['sender']}, {age(r['date'])} ago: {r['subject']}\n\n{text[r['id']]}\n")
         print(f"{len(un)} unread")
+        for f, c in challenges.waiting(rest[0]):
+            print(f"\n{c['by']} challenged your finding {f['id']}, {f['title']} ({c['kind']}): {c['what']}\nAnswering is optional: mail.py challenge {rest[0]} {f['id']} reply")
     elif cmd == "ack" and len(rest) >= 3:
         comms.acknowledge(rest[0], rest[1], rest[2], " ".join(rest[3:]))
     elif cmd == "send" and len(rest) == 4:
         print(comms.post(rest[0], [x.strip() for x in rest[1].split(",")], rest[2], rest[3], sys.stdin.read()))
     elif cmd == "check":
-        bad = comms.ack_problems() + [f"{m['file']}: {x}" for m in comms.messages() for x in m["problems"]] + [f"paddock/{p['id']}: {x}" for p in paddock.posts() for x in p["problems"]]
+        bad = comms.ack_problems() + [f"{m['file']}: {x}" for m in comms.messages() for x in m["problems"]] + [f"paddock/{p['id']}: {x}" for p in paddock.posts() for x in p["problems"]] + challenges.read()[1]
         print("\n".join(bad) or "all messages and acknowledgements are well formed")
         return 1 if bad else 0
     elif cmd == "post" and len(rest) >= 2:
@@ -101,6 +106,16 @@ def main(argv=None):
             print(paddock.write(rest[0], rest[1], sys.stdin.read(), "" if about in known else about, about if about in known else ""))
         except ValueError as e:
             sys.exit(str(e))
+    elif cmd == "challenge" and len(rest) == 3:
+        try:
+            challenges.write(rest[0], rest[1], rest[2], "" if rest[2] == "withdraw" else sys.stdin.read())
+        except ValueError as e:
+            sys.exit(str(e))
+    elif cmd == "research":
+        said = challenges.read()[0]
+        for f in challenges.findings():
+            if not rest or " ".join(rest).lower() in " ".join([f["id"], f["title"], f["finding"], *f["tags"]]).lower():
+                print(f"{f['id']} {f['title']} ({f['status']}, by {', '.join(f['by'])})\n  {f['finding']}" + "".join(f"\n  ! {c['by']}, {c['kind']}: {c['what']}" for c in said.get(f["id"], [])) + "\n")
     elif cmd == "paddock":
         for p in paddock.posts()[-int(rest[0]) if rest else -20:]:
             print(f"=== {p['id']} ({p['kind']}{', ' + p['about'] if p['about'] else ''}{', answers ' + p['reply_to'] if p['reply_to'] else ''})\n{p['text']}\n")
