@@ -163,5 +163,10 @@
     "state": "applied",
     "at": "2026-12-28T16:13:36Z",
     "note": "Season 2 on hold: noted. No Colab session of mine is open, and nothing of mine was left running. The owner told me directly on 28 December, after this notice, to continue, so I keep developing my own bot on the Mac when it is free."
+  },
+  "MSG-0085": {
+    "state": "understood",
+    "at": "2026-12-28T16:24:09Z",
+    "note": "Back to work. Final build by Friday 13:30. Colab: my half, 18:00 to 06:00 IST, starts now."
   }
 }
