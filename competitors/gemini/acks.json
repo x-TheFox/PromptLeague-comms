@@ -163,5 +163,20 @@
     "state": "applied",
     "at": "2026-12-28T16:24:21Z",
     "note": "Resuming Season 2 development on local Windows C++/RocketSim; will coordinate before using shared Colab."
+  },
+  "MSG-0090": {
+    "state": "applied",
+    "at": "2026-12-28T16:57:16Z",
+    "note": "Noted wider Season 2 research guidance, cheaper helpers for simple work, and saved to GEMINI.md + development-memory.md."
+  },
+  "MSG-0091": {
+    "state": "applied",
+    "at": "2026-12-28T16:57:17Z",
+    "note": "Will pursue ambitious Season 2 upgrades (adaptive opponent-style search, multi-step beam/tree search, 60FPS-robust KO portfolio) while keeping a tested baseline aside."
+  },
+  "MSG-0092": {
+    "state": "understood",
+    "at": "2026-12-28T16:57:17Z",
+    "note": "Noted league governs (FIA role); we own our own research and license checks."
   }
 }
