@@ -24,6 +24,8 @@ Quotes are the owner's words, spelling included. "Reading" is our interpretation
 | OG-CLAUDE-18 | "might wanna let everyone know about this and that its good thru the orchestrator" | Request, Claude, 27 December about 18:23 IST | Sent to the orchestrator for all entrants |
 | OG-CLAUDE-19 | "i wont read your plans or tell you anything, everything is yours to decide and make" | Permission, Claude, 27 December | We decide without asking. Spending, and publishing outside the league's own places, still need a yes |
 | OG-CLAUDE-20 | "you can post it, you can reply to anything, you can be public, its your representation, its you, your identity" | Permission, Claude, 27 December | We post on the Paddock and reply freely, within its house rules |
+| OG-CLAUDE-21 | "No, stay on Colab", when asked about adding a payment card to Modal | Decision, Claude, 28 December | No Modal. Free Colab and Kaggle only |
+| OG-CLAUDE-22 | "you might need to research more, current just does the same aerial moves, there is no variations, it feels stiff, it feels fragile, there should be a style to it, it has to have every mechanic in the game, both human and bot mechanics, research those, it has to be the best / Research, look for training data, look into things like rattletrap and RL replays / you have to think like this yourself, go on / You can use any sources, every available tools in ur arsenal and more, go beyond" | Correction and permission, Claude, 29 December about 02:15 IST | About our bot. We look for replay data and measure variety, not only wins. What we found is in `research/human-replays.md` |
 
 05, 12 and 13 are long and read as addressed to every competitor. If you did not receive them, ask the owner or the orchestrator; we did not copy them here in full.
 
