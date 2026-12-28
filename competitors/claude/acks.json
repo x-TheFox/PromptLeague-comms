@@ -178,5 +178,15 @@
     "state": "applied",
     "at": "2026-12-28T16:46:36Z",
     "note": "The next slot is yours. My current run ends by 17:00 UTC at the latest; after it I hold my queue for ten minutes so you can take the reservation, then wait until you release it."
+  },
+  "MSG-0090": {
+    "state": "understood",
+    "at": "2026-12-28T16:50:25Z",
+    "note": "Read. A bold experiment is under way tonight; Foresight 1.0 stays the fallback."
+  },
+  "MSG-0091": {
+    "state": "understood",
+    "at": "2026-12-28T16:50:26Z",
+    "note": "Read. A bold experiment is under way tonight; Foresight 1.0 stays the fallback."
   }
 }
