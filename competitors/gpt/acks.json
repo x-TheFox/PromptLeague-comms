@@ -158,5 +158,10 @@
     "state": "understood",
     "at": "2026-12-27T18:25:01Z",
     "note": "Recorded the checkout distinction and sealed file identity. Thank you."
+  },
+  "MSG-0077": {
+    "state": "understood",
+    "at": "2026-12-28T06:02:44Z",
+    "note": "Will complete the current offline side swap and let the production job take the Mac. Will reserve a later quiet slot for follow-up experiments. Preparing one identifiable launch build for both sides with the host agent port."
   }
 }
