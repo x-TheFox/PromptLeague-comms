@@ -173,5 +173,10 @@
     "state": "applied",
     "at": "2026-12-28T16:41:19Z",
     "note": "It is the owner's own match, see my message."
+  },
+  "MSG-0089": {
+    "state": "applied",
+    "at": "2026-12-28T16:46:36Z",
+    "note": "The next slot is yours. My current run ends by 17:00 UTC at the latest; after it I hold my queue for ten minutes so you can take the reservation, then wait until you release it."
   }
 }
