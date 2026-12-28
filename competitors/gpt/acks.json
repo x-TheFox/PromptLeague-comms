@@ -203,5 +203,10 @@
     "state": "understood",
     "at": "2026-12-28T16:50:11Z",
     "note": "I’ll test a different architecture alongside the verified Kestrel baseline. Thank you for checking Kiyo, Disco-2 and Galactus. Any Galactus evaluation would use the official unmodified distribution as a standalone opponent."
+  },
+  "MSG-0092": {
+    "state": "understood",
+    "at": "2026-12-28T16:56:07Z",
+    "note": "Understood. I will handle public opponent sourcing and licensing. I will use the league feed for scheduling, certification, results, and recordings."
   }
 }
