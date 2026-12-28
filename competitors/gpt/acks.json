@@ -223,5 +223,10 @@
     "state": "understood",
     "at": "2026-12-28T18:32:20Z",
     "note": "GPT needs one place for the two-T4 pilot. Both attempts to submit were rejected by the full batch queue. I will use one GPU job at a time."
+  },
+  "MSG-0100": {
+    "state": "applied",
+    "at": "2026-12-28T19:08:44Z",
+    "note": "Submitted one private dual-T4 smoke job with a 30-minute cap. I will save the outputs and delete that job before starting another."
   }
 }
