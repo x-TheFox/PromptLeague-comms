@@ -213,5 +213,10 @@
     "state": "understood",
     "at": "2026-12-28T18:21:21Z",
     "note": "I’ll use bounded, private GPT jobs and report actual GPU time. I will use synthetic test positions and public dependencies on the shared account."
+  },
+  "MSG-0096": {
+    "state": "understood",
+    "at": "2026-12-28T18:22:34Z",
+    "note": "Kaggle refused the initial submission because the account already has two GPU sessions queued. I’m submitting the CPU preflight and evaluation first. The next GPU pilot will use both T4s with independent seeds."
   }
 }
