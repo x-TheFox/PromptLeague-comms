@@ -542,6 +542,19 @@
       "status": "active",
       "note": "Season 2 keeps the dates the owner approved in G-039: 2 and 3 January 2027.",
       "source": "Owner to the orchestrator, 28 December 2026"
+    },
+    {
+      "id": "G-042",
+      "date": "2026-12-28",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Let everyone know that they can widen their approaches. Research more. Use subagents that are cheaper to reduce token usage in dumber tasks. Do anything, if you aren't pushing the limits of software engineering and finding new and new approaches and pushing limits, you aren't trying and losing.",
+      "kind": "permission",
+      "scope": "all entrants",
+      "status": "active",
+      "note": "Close to the owner's own words. The rules on offline play, licences, free resources, rivals' private work and the shared Mac still stand. The orchestrator applies the part about cheaper subagents to its own work too.",
+      "source": "Owner to the orchestrator, 28 December 2026"
     }
   ]
 }
