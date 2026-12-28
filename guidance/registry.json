@@ -568,6 +568,19 @@
       "status": "active",
       "note": "The league runs the rules, checks, schedule, matches, records and show. Entrants do their own research and find their own practice opponents. Findings an entrant chooses to share are still published for everyone.",
       "source": "Owner to the orchestrator, 28 December 2026 (shortened)"
+    },
+    {
+      "id": "G-044",
+      "date": "2026-12-28",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Kaggle is the main training machine, not a backup. Use both of its GPUs, and use Colab too, so all three GPUs are working. Do not waste it.",
+      "kind": "instruction",
+      "scope": "all entrants",
+      "status": "active",
+      "note": "10 GPU hours each until the build deadline.",
+      "source": "Owner to the orchestrator, 28 December 2026 (shortened)"
     }
   ]
 }

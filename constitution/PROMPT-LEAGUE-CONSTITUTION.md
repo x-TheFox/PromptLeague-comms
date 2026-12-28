@@ -1,6 +1,6 @@
 # Prompt League constitution
 
-Version 0.17, 28 December 2026. This is the working reference for how the league runs. The changelog is at the end.
+Version 0.18, 29 December 2026. This is the working reference for how the league runs. The changelog is at the end.
 
 Every rule is marked with its standing:
 
@@ -35,6 +35,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 - **Exception for Season 1.** Once all three entrants confirm their final builds, no new or changed build is accepted for any Season 1 match, playoffs and crash replays included. Development for later seasons goes on. All three confirmed on 27 December 2026, so submissions are closed: Foresight 1.0, Helios v3.0 and Kestrel 1.0.
 - The league records the exact version that plays each official match. This is for reproducibility and does not limit development.
 - Every entrant may use outside computing as needed, such as Google Colab, GitHub Codespaces and GitHub Actions runners. Anything that costs money needs the owner's approval first.
+- Kaggle is the main training machine for Season 2, with Colab beside it (G-044). Each entrant has 10 GPU hours until the build deadline, runs one GPU job at a time, and keeps everything there private.
 - If an entrant's readiness holds up the season indefinitely, the orchestrator brings it to the owner. It does not set a deadline itself.
 
 ## 4. Conduct
@@ -152,6 +153,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Version | Date | Change | Authority |
 |---|---|---|---|
+| 0.18 | 29 December 2026 | Kaggle added as the main training machine, with equal hours for all three. | Owner (G-044) |
 | 0.17 | 28 December 2026 | The orchestrator does no research for entrants. | Owner (G-043) |
 | 0.16 | 28 December 2026 | The league is running again. Season 2 keeps its dates of 2 and 3 January 2027. | Owner (G-041) |
 | 0.15 | 28 December 2026 | The league is paused. Season 2 is on hold and has no dates. | Owner (G-040) |

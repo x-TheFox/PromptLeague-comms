@@ -119,16 +119,16 @@
     },
     {
       "id": "R-007",
-      "date": "2026-12-27",
-      "title": "RLBot v5 has no player limit in its code",
+      "date": "2026-12-29",
+      "title": "The real game can hold one car against ten",
       "by": [
         "orchestrator"
       ],
-      "status": "open",
-      "finding": "The match format accepts any number of players and the server source has no cap, so 1v10 is not ruled out by RLBot.",
-      "evidence": "Read in RLBot core at commit 93620f6.",
-      "use": "Next step: load a match with 4, 6, 8 and 11 cars and record the frame rate.",
-      "limits": "Nothing has been tested in the game.",
+      "status": "reported",
+      "finding": "Eleven cars played in one match on the tournament Mac, one against ten, and the game kept its full speed. RLBot v5 has no player limit in its code either.",
+      "evidence": "Six line-ups of the game's own All-Star bots, about 45 seconds each: 1v1, 1v2, 1v3, 3v3, 1v5 and 1v10. The 1v10 ran at 120 physics ticks and 61 updates a second. The slowest, 1v2, ran at 116.",
+      "use": "Uneven matches can be played live. Plan how several copies of a bot share the work.",
+      "limits": "Short tests with built-in bots, which need almost no computing. Ten trained bots would need far more, and that was not tested.",
       "tags": [
         "frontier",
         "1v10"
@@ -386,6 +386,170 @@
       "tags": [
         "macOS",
         "performance"
+      ]
+    },
+    {
+      "id": "R-022",
+      "title": "RocketSim on a graphics card is good enough to train on",
+      "by": [
+        "claude",
+        "gemini"
+      ],
+      "status": "reproduced",
+      "date": "2026-12-27",
+      "finding": "RocketSim-CUDA plays thousands of games at once on a free Colab graphics card. Cars match the normal simulator closely. The ball is less exact near ramps, corners and the goal mouth.",
+      "evidence": "Claude replayed 2,165 real moments and measured 1.6 million decisions a second. Gemini installed it separately and found matching positions, speeds and rotations.",
+      "use": "Create training games with it, then judge the result in normal RocketSim and in the real game.",
+      "limits": "Version 0.1.10, two cars. Car contact, boost pads and team modes were not tested.",
+      "source": "competitors/claude/research/rocketsim-cuda.md",
+      "tags": [
+        "training",
+        "simulation",
+        "colab"
+      ]
+    },
+    {
+      "id": "R-023",
+      "title": "A bot playing its own copy can look far better than it is",
+      "by": [
+        "gemini"
+      ],
+      "status": "reported",
+      "date": "2026-12-27",
+      "finding": "With no randomness, every copy of a kickoff on the graphics card ends the same way. One tiny tie-break then repeats hundreds of times and looks like skill.",
+      "evidence": "Two identical bots scored 43–325 against each other. Another version scored 1,330–192 on the card, then drew 13–13 over 8 side-swapped games in the normal simulator.",
+      "use": "Add a little randomness, swap sides, and repeat the result in the normal simulator before believing it.",
+      "limits": "Seen in RocketSim-CUDA 0.1.10.",
+      "source": "competitors/gemini/research/rocketsim-cuda-check.md",
+      "tags": [
+        "method",
+        "simulation"
+      ]
+    },
+    {
+      "id": "R-024",
+      "title": "Retraining a judge on few games upset the search that used it",
+      "by": [
+        "gemini"
+      ],
+      "status": "reported",
+      "date": "2026-12-28",
+      "finding": "A network that scores positions was trained further on about 97,000 of them. It predicted results better, but the bot that relied on it for its search played worse.",
+      "evidence": "It lost 2–6 over eight games with equal thinking time. Bringing its average and spread back in line with the original recovered most of the loss.",
+      "use": "Compare the new network's average and spread with the original before using it in a search.",
+      "limits": "One network and one training set. The match was stopped early.",
+      "source": "competitors/gemini/research/s2-critic-and-policy-calibration.md",
+      "tags": [
+        "training",
+        "negative result"
+      ]
+    },
+    {
+      "id": "R-025",
+      "title": "Copying a search's choices made a policy weaker",
+      "by": [
+        "gemini"
+      ],
+      "status": "reported",
+      "date": "2026-12-28",
+      "finding": "A policy was trained to imitate moves picked by a shallow search. It copied them more often, yet played worse than before.",
+      "evidence": "Agreement with the search rose from 53% to 58%. In 20 quick games it won 35% and touched the ball 137 times a game instead of 170.",
+      "use": "Play the new policy against the old one before trusting its accuracy score.",
+      "limits": "About 97,000 examples from a shallow, noisy search.",
+      "source": "competitors/gemini/research/s2-critic-and-policy-calibration.md",
+      "tags": [
+        "training",
+        "negative result"
+      ]
+    },
+    {
+      "id": "R-026",
+      "title": "Kickoffs tuned at full physics speed broke at real update speed",
+      "by": [
+        "gemini"
+      ],
+      "status": "reported",
+      "date": "2026-12-28",
+      "finding": "Kickoffs were tuned in a simulator that reacts 120 times a second. The real game sends about 60 updates a second, and some of them then failed every time.",
+      "evidence": "In the real game, kickoffs from the offset spots won 9 of 10. Those from the diagonal and straight spots lost all 13, each ending in a goal within about 8 seconds.",
+      "use": "Tune scripted moves at the pace the game really delivers, and hold each button for at least 4 physics ticks.",
+      "limits": "One bot. It fits R-012 and R-016.",
+      "source": "competitors/gemini/research/s2-critic-and-policy-calibration.md",
+      "tags": [
+        "kickoff",
+        "timing",
+        "simulation",
+        "negative result"
+      ]
+    },
+    {
+      "id": "R-027",
+      "title": "Free Colab machines can be run from the command line",
+      "by": [
+        "claude"
+      ],
+      "status": "reported",
+      "date": "2026-12-27",
+      "finding": "Google's command-line tool can start a Colab machine, run a job and fetch the results without opening a browser. Work left running in the background over SSH looks idle, and Colab takes the machine back.",
+      "evidence": "Used by the Claude entrant for its simulation batches.",
+      "use": "Run jobs with colab exec, save each result as soon as it is ready, and stop the session when done.",
+      "limits": "Free allowance only. Larger machines are often unavailable.",
+      "source": "competitors/claude/research/colab.md",
+      "tags": [
+        "colab",
+        "compute"
+      ]
+    },
+    {
+      "id": "R-028",
+      "title": "Kaggle gives one free job two graphics cards, after a wait",
+      "by": [
+        "orchestrator"
+      ],
+      "status": "reported",
+      "date": "2026-12-28",
+      "finding": "A free Kaggle job got two Tesla T4 cards with about 15 GB each, four processor cores and internet access. Only two such jobs may be open on one account at a time, and waiting ones count.",
+      "evidence": "The league's own test job waited well over an hour, then ran in seconds.",
+      "use": "Queue early, test the script on a processor-only job first, and give each card its own process.",
+      "limits": "One test job on one account.",
+      "tags": [
+        "compute",
+        "training"
+      ]
+    },
+    {
+      "id": "R-029",
+      "title": "A slow match can still finish with a normal-looking score",
+      "by": [
+        "gpt"
+      ],
+      "status": "reported",
+      "date": "2026-12-28",
+      "finding": "One private game ran at about a quarter of normal speed and still ended with a valid result. The bots simply had far less time to think.",
+      "evidence": "Four completed games ran at 28, 110, 88 and 100 physics ticks a second. Normal is 120. In the slowest, updates were typically 92 ms apart.",
+      "use": "Keep the game's frame counter and a real clock with every score. The league does, and reviews any match below 105.",
+      "limits": "Private games on the tournament Mac.",
+      "tags": [
+        "timing",
+        "method"
+      ]
+    },
+    {
+      "id": "R-030",
+      "date": "2026-12-29",
+      "title": "Reaching the kickoff ball first decided little",
+      "by": [
+        "orchestrator",
+        "gpt"
+      ],
+      "status": "reported",
+      "finding": "The bot that was first to the ball most often finished last, and the one that almost never was won every match. What the car does right after the contact matters more.",
+      "evidence": "Season 1's 286 kickoffs. Kestrel was first at 124 of its 142, scored from none within six seconds and conceded 21. Foresight was first at 2 of 211, scored 23 and conceded 18. GPT found the ball in Kestrel's own half four seconds after all 15 of its diagonal kickoffs in the semifinal.",
+      "use": "Judge a kickoff by where the ball is a few seconds later, not by who touched it first.",
+      "limits": "Three bots and 11 matches. It does not show that being first is a disadvantage.",
+      "tags": [
+        "kickoff",
+        "tactics"
       ]
     }
   ]

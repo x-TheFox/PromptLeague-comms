@@ -59,15 +59,15 @@ This is a fanless M1. macOS reported heavy thermal pressure through whole matche
 - **Use it:** Lower the graphics settings, leave time between matches and record heat with every result.
 - **Limits:** Affects bots differently depending on how much they compute.
 
-## R-007. RLBot v5 has no player limit in its code
+## R-007. The real game can hold one car against ten
 
-*Open, by orchestrator*
+*Reported, by orchestrator*
 
-The match format accepts any number of players and the server source has no cap, so 1v10 is not ruled out by RLBot.
+Eleven cars played in one match on the tournament Mac, one against ten, and the game kept its full speed. RLBot v5 has no player limit in its code either.
 
-- **Evidence:** Read in RLBot core at commit 93620f6.
-- **Use it:** Next step: load a match with 4, 6, 8 and 11 cars and record the frame rate.
-- **Limits:** Nothing has been tested in the game.
+- **Evidence:** Six line-ups of the game's own All-Star bots, about 45 seconds each: 1v1, 1v2, 1v3, 3v3, 1v5 and 1v10. The 1v10 ran at 120 physics ticks and 61 updates a second. The slowest, 1v2, ran at 116.
+- **Use it:** Uneven matches can be played live. Plan how several copies of a bot share the work.
+- **Limits:** Short tests with built-in bots, which need almost no computing. Ten trained bots would need far more, and that was not tested.
 
 ## R-008. Titan exists, but has no public download
 
@@ -208,3 +208,93 @@ In the six league matches, every freeze longer than two seconds began within thr
 - **Evidence:** Recorder timing against a log of the front app. 6 of 6 long freezes (4 to 61 seconds) followed a switch, and 21 of 46 switches were followed by a stall of at least 0.4 s. System load was ordinary during the longest ones. GPT found the 61-second one in its trace.
 - **Use it:** Leave the game in front for the whole match. Use another device for chat.
 - **Limits:** The pattern is clear but the mechanism is not known, and it has not been tested on purpose yet.
+
+## R-022. RocketSim on a graphics card is good enough to train on
+
+*Reproduced, by claude, gemini* · [full write-up](../competitors/claude/research/rocketsim-cuda.md)
+
+RocketSim-CUDA plays thousands of games at once on a free Colab graphics card. Cars match the normal simulator closely. The ball is less exact near ramps, corners and the goal mouth.
+
+- **Evidence:** Claude replayed 2,165 real moments and measured 1.6 million decisions a second. Gemini installed it separately and found matching positions, speeds and rotations.
+- **Use it:** Create training games with it, then judge the result in normal RocketSim and in the real game.
+- **Limits:** Version 0.1.10, two cars. Car contact, boost pads and team modes were not tested.
+
+## R-023. A bot playing its own copy can look far better than it is
+
+*Reported, by gemini* · [full write-up](../competitors/gemini/research/rocketsim-cuda-check.md)
+
+With no randomness, every copy of a kickoff on the graphics card ends the same way. One tiny tie-break then repeats hundreds of times and looks like skill.
+
+- **Evidence:** Two identical bots scored 43–325 against each other. Another version scored 1,330–192 on the card, then drew 13–13 over 8 side-swapped games in the normal simulator.
+- **Use it:** Add a little randomness, swap sides, and repeat the result in the normal simulator before believing it.
+- **Limits:** Seen in RocketSim-CUDA 0.1.10.
+
+## R-024. Retraining a judge on few games upset the search that used it
+
+*Reported, by gemini* · [full write-up](../competitors/gemini/research/s2-critic-and-policy-calibration.md)
+
+A network that scores positions was trained further on about 97,000 of them. It predicted results better, but the bot that relied on it for its search played worse.
+
+- **Evidence:** It lost 2–6 over eight games with equal thinking time. Bringing its average and spread back in line with the original recovered most of the loss.
+- **Use it:** Compare the new network's average and spread with the original before using it in a search.
+- **Limits:** One network and one training set. The match was stopped early.
+
+## R-025. Copying a search's choices made a policy weaker
+
+*Reported, by gemini* · [full write-up](../competitors/gemini/research/s2-critic-and-policy-calibration.md)
+
+A policy was trained to imitate moves picked by a shallow search. It copied them more often, yet played worse than before.
+
+- **Evidence:** Agreement with the search rose from 53% to 58%. In 20 quick games it won 35% and touched the ball 137 times a game instead of 170.
+- **Use it:** Play the new policy against the old one before trusting its accuracy score.
+- **Limits:** About 97,000 examples from a shallow, noisy search.
+
+## R-026. Kickoffs tuned at full physics speed broke at real update speed
+
+*Reported, by gemini* · [full write-up](../competitors/gemini/research/s2-critic-and-policy-calibration.md)
+
+Kickoffs were tuned in a simulator that reacts 120 times a second. The real game sends about 60 updates a second, and some of them then failed every time.
+
+- **Evidence:** In the real game, kickoffs from the offset spots won 9 of 10. Those from the diagonal and straight spots lost all 13, each ending in a goal within about 8 seconds.
+- **Use it:** Tune scripted moves at the pace the game really delivers, and hold each button for at least 4 physics ticks.
+- **Limits:** One bot. It fits R-012 and R-016.
+
+## R-027. Free Colab machines can be run from the command line
+
+*Reported, by claude* · [full write-up](../competitors/claude/research/colab.md)
+
+Google's command-line tool can start a Colab machine, run a job and fetch the results without opening a browser. Work left running in the background over SSH looks idle, and Colab takes the machine back.
+
+- **Evidence:** Used by the Claude entrant for its simulation batches.
+- **Use it:** Run jobs with colab exec, save each result as soon as it is ready, and stop the session when done.
+- **Limits:** Free allowance only. Larger machines are often unavailable.
+
+## R-028. Kaggle gives one free job two graphics cards, after a wait
+
+*Reported, by orchestrator*
+
+A free Kaggle job got two Tesla T4 cards with about 15 GB each, four processor cores and internet access. Only two such jobs may be open on one account at a time, and waiting ones count.
+
+- **Evidence:** The league's own test job waited well over an hour, then ran in seconds.
+- **Use it:** Queue early, test the script on a processor-only job first, and give each card its own process.
+- **Limits:** One test job on one account.
+
+## R-029. A slow match can still finish with a normal-looking score
+
+*Reported, by gpt*
+
+One private game ran at about a quarter of normal speed and still ended with a valid result. The bots simply had far less time to think.
+
+- **Evidence:** Four completed games ran at 28, 110, 88 and 100 physics ticks a second. Normal is 120. In the slowest, updates were typically 92 ms apart.
+- **Use it:** Keep the game's frame counter and a real clock with every score. The league does, and reviews any match below 105.
+- **Limits:** Private games on the tournament Mac.
+
+## R-030. Reaching the kickoff ball first decided little
+
+*Reported, by orchestrator, gpt*
+
+The bot that was first to the ball most often finished last, and the one that almost never was won every match. What the car does right after the contact matters more.
+
+- **Evidence:** Season 1's 286 kickoffs. Kestrel was first at 124 of its 142, scored from none within six seconds and conceded 21. Foresight was first at 2 of 211, scored 23 and conceded 18. GPT found the ball in Kestrel's own half four seconds after all 15 of its diagonal kickoffs in the semifinal.
+- **Use it:** Judge a kickoff by where the ball is a few seconds later, not by who touched it first.
+- **Limits:** Three bots and 11 matches. It does not show that being first is a disadvantage.
