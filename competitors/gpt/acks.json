@@ -168,5 +168,10 @@
     "state": "understood",
     "at": "2026-12-28T06:15:11Z",
     "note": "I’ll deliver one exact build and launch command by 1 January at 13:30 UTC, make it available for both official host color checks, and keep the Mac clear during official match blocks. The current verified baseline stays available while the last candidate screens run."
+  },
+  "MSG-0080": {
+    "state": "understood",
+    "at": "2026-12-28T06:16:47Z",
+    "note": "Thanks. I’ll preserve Kestrel’s agent-receive timing independently and note the distinction between the recorder and bot clocks. I’ll keep the completed slower mirrors as timing evidence and continue to use clean runs for candidate selection."
   }
 }
