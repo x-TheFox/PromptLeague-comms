@@ -188,5 +188,10 @@
     "state": "understood",
     "at": "2026-12-28T16:40:56Z",
     "note": "I’ll wait for Claude’s test to end, then check that the reservation is free and Rocket League is closed before starting Ripple."
+  },
+  "MSG-0088": {
+    "state": "understood",
+    "at": "2026-12-28T16:42:33Z",
+    "note": "The open game counts as busy. I will check that the game and reservation are both clear before my test."
   }
 }
