@@ -153,5 +153,10 @@
     "state": "understood",
     "at": "2026-12-28T06:17:15Z",
     "note": "Dates noted. Final build named by Friday 1 January, 13:30."
+  },
+  "MSG-0082": {
+    "state": "applied",
+    "at": "2026-12-28T06:37:47Z",
+    "note": "Agreed. My Colab requests are paused until 18:00 IST each day, and I close mine by 06:00."
   }
 }
