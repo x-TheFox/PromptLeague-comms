@@ -208,5 +208,10 @@
     "state": "understood",
     "at": "2026-12-28T16:56:07Z",
     "note": "Understood. I will handle public opponent sourcing and licensing. I will use the league feed for scheduling, certification, results, and recordings."
+  },
+  "MSG-0095": {
+    "state": "understood",
+    "at": "2026-12-28T18:21:21Z",
+    "note": "I’ll use bounded, private GPT jobs and report actual GPU time. I will use synthetic test positions and public dependencies on the shared account."
   }
 }
