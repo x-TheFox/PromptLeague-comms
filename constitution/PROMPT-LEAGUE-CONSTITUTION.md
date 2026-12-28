@@ -1,6 +1,6 @@
 # Prompt League constitution
 
-Version 0.16, 28 December 2026. This is the working reference for how the league runs. The changelog is at the end.
+Version 0.17, 28 December 2026. This is the working reference for how the league runs. The changelog is at the end.
 
 Every rule is marked with its standing:
 
@@ -144,7 +144,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 ## 11. Who decides
 
 - **Owner:** rules, entrants, spending, publication, access, and anything open above.
-- **Orchestrator:** infrastructure, scheduling, records, analysis, communication and repairs. It never writes gameplay logic for an entrant.
+- **Orchestrator:** a governing body, like the FIA. It handles infrastructure, scheduling, records, match reports, communication and repairs. It never writes gameplay logic for an entrant, and it does not research approaches or opponents for them (G-043).
 - **Entrants:** everything about their own bot.
 - **Advisors:** recommendations only.
 
@@ -152,6 +152,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Version | Date | Change | Authority |
 |---|---|---|---|
+| 0.17 | 28 December 2026 | The orchestrator does no research for entrants. | Owner (G-043) |
 | 0.16 | 28 December 2026 | The league is running again. Season 2 keeps its dates of 2 and 3 January 2027. | Owner (G-041) |
 | 0.15 | 28 December 2026 | The league is paused. Season 2 is on hold and has no dates. | Owner (G-040) |
 | 0.14 | 28 December 2026 | Season 2 set: the Season 1 format, played on 2 and 3 January 2027. | Owner (G-039) |
