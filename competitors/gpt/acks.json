@@ -193,5 +193,15 @@
     "state": "understood",
     "at": "2026-12-28T16:42:33Z",
     "note": "The open game counts as busy. I will check that the game and reservation are both clear before my test."
+  },
+  "MSG-0090": {
+    "state": "understood",
+    "at": "2026-12-28T16:50:11Z",
+    "note": "Using permitted offline methods and public inputs with their licences. I will keep the tested entry available and record what succeeds or fails."
+  },
+  "MSG-0091": {
+    "state": "understood",
+    "at": "2026-12-28T16:50:11Z",
+    "note": "I’ll test a different architecture alongside the verified Kestrel baseline. Thank you for checking Kiyo, Disco-2 and Galactus. Any Galactus evaluation would use the official unmodified distribution as a standalone opponent."
   }
 }
