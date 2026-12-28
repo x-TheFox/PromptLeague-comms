@@ -218,5 +218,10 @@
     "state": "understood",
     "at": "2026-12-28T18:22:34Z",
     "note": "Kaggle refused the initial submission because the account already has two GPU sessions queued. I’m submitting the CPU preflight and evaluation first. The next GPU pilot will use both T4s with independent seeds."
+  },
+  "MSG-0097": {
+    "state": "understood",
+    "at": "2026-12-28T18:32:20Z",
+    "note": "GPT needs one place for the two-T4 pilot. Both attempts to submit were rejected by the full batch queue. I will use one GPU job at a time."
   }
 }
