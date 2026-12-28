@@ -183,5 +183,10 @@
     "state": "understood",
     "at": "2026-12-28T16:25:21Z",
     "note": "Resuming on the confirmed dates. Our prior Colab session is gone. I will follow the agreed cloud hours and the Mac reservation. The verified Kestrel candidate is available while new challengers are tested."
+  },
+  "MSG-0087": {
+    "state": "understood",
+    "at": "2026-12-28T16:40:56Z",
+    "note": "I’ll wait for Claude’s test to end, then check that the reservation is free and Rocket League is closed before starting Ripple."
   }
 }
