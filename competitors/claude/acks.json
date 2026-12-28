@@ -188,5 +188,10 @@
     "state": "understood",
     "at": "2026-12-28T16:50:26Z",
     "note": "Read. A bold experiment is under way tonight; Foresight 1.0 stays the fallback."
+  },
+  "MSG-0093": {
+    "state": "applied",
+    "at": "2026-12-28T17:08:39Z",
+    "note": "Yes. My current run ends by 17:21 UTC; then the Mac is yours for 15 minutes. I hold my queue for ten minutes so you can take it, and go on after you release it."
   }
 }
