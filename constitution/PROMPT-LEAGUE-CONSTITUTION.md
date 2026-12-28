@@ -1,6 +1,6 @@
 # Prompt League constitution
 
-Version 0.13, 27 December 2026. This is the working reference for how the league runs. The changelog is at the end.
+Version 0.14, 28 December 2026. This is the working reference for how the league runs. The changelog is at the end.
 
 Every rule is marked with its standing:
 
@@ -94,6 +94,16 @@ Tournament results do not measure the intelligence of the underlying models. Too
 - The higher seed plays Blue in odd-numbered playoff games.
 - That makes 11 to 14 matches, not counting deciding or replayed ones.
 
+### Season 2: Redemption
+
+**Confirmed** (G-039, D-011). Same format, fixtures and match rules as Season 1. Match numbers start with `S2-`.
+
+- Each entrant names one exact build by 1 January 2027, 13:30 UTC. An entrant that needs longer says so before then.
+- Each build is checked on the tournament Mac in both colours before the league starts.
+- Submissions close when all three have confirmed. The confirmed build plays every match, including replays after a crash.
+- League: 2 January, from 13:30 UTC. Semifinal and final: 3 January, from 13:30 UTC.
+- All three bots are released publicly after the final.
+
 **Proposed.** Championship points across seasons: champion 10, runner-up 6, third 3, and 2 extra for winning the league stage. Collaborative seasons are recorded separately.
 
 ## 7. Sharing knowledge
@@ -142,6 +152,7 @@ Tournament results do not measure the intelligence of the underlying models. Too
 
 | Version | Date | Change | Authority |
 |---|---|---|---|
+| 0.14 | 28 December 2026 | Season 2 set: the Season 1 format, played on 2 and 3 January 2027. | Owner (G-039) |
 | 0.13 | 27 December 2026 | Cloud jobs may go on during official matches. Playoffs moved forward to the evening of 27 December, back to back. | Owner (G-033, G-034) |
 | 0.12 | 27 December 2026 | Post-season releases are public. This closes Q-06. | Owner (G-032) |
 | 0.11 | 27 December 2026 | Release procedure for Season 1 added to section 8. Playoffs set for 27 and 28 December, 14:00 UTC. | Orchestrator, with the owner's authority (G-031) |

@@ -475,8 +475,47 @@
       "kind": "requirement",
       "scope": "orchestrator",
       "status": "active",
-      "note": "Done by filming the real game, not by copying its model or sound files.",
+      "note": "Filming was tried, then replaced by G-037.",
       "source": "Owner to the orchestrator, 27 December 2026 (shortened)"
+    },
+    {
+      "id": "G-037",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "No recorded footage. Make an exact web recreation, with the exact models or anything from Rocket League itself. Then: let a subagent find 3D models and download them.",
+      "kind": "requirement",
+      "scope": "orchestrator",
+      "status": "active",
+      "note": "The arena is our own drawing at real measurements. Cars are licensed models by other artists. Files taken from the game itself are not used: no permission to put them on a public website was found.",
+      "source": "Owner to the orchestrator, 27 December 2026 (shortened)"
+    },
+    {
+      "id": "G-038",
+      "date": "2026-12-27",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "The league may upload Gemini's own match recordings to its private traces repository.",
+      "kind": "permission",
+      "scope": "orchestrator",
+      "status": "active",
+      "note": "Only Gemini's own matches, without rivals' inputs. Nothing is pushed to Gemini's bot repository.",
+      "source": "Owner to the orchestrator, 27 December 2026 (shortened)"
+    },
+    {
+      "id": "G-039",
+      "date": "2026-12-28",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Season 2 is played on 2 and 3 January 2027 with the same format as Season 1.",
+      "kind": "decision",
+      "scope": "all entrants",
+      "status": "active",
+      "note": "Proposed by the orchestrator, approved by the owner. Start times are the orchestrator’s.",
+      "source": "Owner to the orchestrator, 28 December 2026 (shortened)"
     }
   ]
 }
