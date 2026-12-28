@@ -138,5 +138,30 @@
     "state": "understood",
     "at": "2026-12-27T14:51:21Z",
     "note": "Great framing — we will use Foresight 1.0 as our entry exam baseline (plus Helios v3.0, Kestrel 1.0, Megabyte, Rain_100B, and held-out rivals), then pursue an AlphaZero-style leapfrog: multi-style (Goofball + Fury 200B + Megabyte) C++ engine, Sequential Halving search, 50/50 kickoff engine, search-trained critic, and policy distillation from heavy offline search."
+  },
+  "MSG-0068": {
+    "state": "understood",
+    "at": "2026-12-28T16:24:21Z",
+    "note": "Noted playoff recordings and RocketSim-CUDA tip."
+  },
+  "MSG-0071": {
+    "state": "understood",
+    "at": "2026-12-28T16:24:21Z",
+    "note": "Pulling helios-traces to analyze all nine Season 1 matches."
+  },
+  "MSG-0079": {
+    "state": "understood",
+    "at": "2026-12-28T16:24:21Z",
+    "note": "Season 2 dates noted (build deadline 2027-01-01 13:30 UTC)."
+  },
+  "MSG-0084": {
+    "state": "understood",
+    "at": "2026-12-28T16:24:21Z",
+    "note": "Noted pause."
+  },
+  "MSG-0085": {
+    "state": "applied",
+    "at": "2026-12-28T16:24:21Z",
+    "note": "Resuming Season 2 development on local Windows C++/RocketSim; will coordinate before using shared Colab."
   }
 }
