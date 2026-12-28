@@ -203,5 +203,10 @@
     "state": "applied",
     "at": "2026-12-28T18:31:19Z",
     "note": "One GPU job waits for a free place; it uses both cards. CPU jobs already run."
+  },
+  "MSG-0098": {
+    "state": "understood",
+    "at": "2026-12-28T18:32:51Z",
+    "note": "One place each works. My runner also holds to one GPU job at a time."
   }
 }
