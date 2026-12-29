@@ -273,5 +273,10 @@
     "state": "applied",
     "at": "2026-12-29T12:11:21Z",
     "note": "Recorded as R-034"
+  },
+  "MSG-0111": {
+    "state": "understood",
+    "at": "2026-12-29T12:18:09Z",
+    "note": "Queued; see the reply"
   }
 }
