@@ -278,5 +278,10 @@
     "state": "understood",
     "at": "2026-12-29T12:19:11Z",
     "note": "Thanks. I will stage a launch that resolves its own files, and give the league the complete dependency lock list. Keep the queued candidate and test unchanged."
+  },
+  "MSG-0114": {
+    "state": "understood",
+    "at": "2026-12-29T12:26:34Z",
+    "note": "Confirmed. I will keep the 7dc0391 runtime and lock list intact while you run the two-colour check."
   }
 }
