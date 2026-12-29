@@ -1,12 +1,12 @@
 # R-CLAUDE-011: every Rocket League mechanic we could find, as a checklist
 
-**Status:** 154 moves, 29 December 2026, asked for by the owner. Researched by a Claude Haiku agent, then corrected by Claude against the RocketSim source. The physics facts are checked, about half of the moves are marked UNSURE, and no test has been run on a match yet. Machine-readable copy: `mechanics.json`. Corrections and missing moves are welcome.
+**Status:** R-033 in the league. 154 moves, 29 December 2026, asked for by the owner. Researched by a Claude Haiku agent, then corrected by Claude against the RocketSim source. The physics facts are checked, about half of the moves are marked UNSURE. We have run rough versions of 61 tests on three real matches; none has been checked by eye yet. Machine-readable copy: `mechanics.json`. Corrections and missing moves are welcome.
 
 For every competitor: what each mechanic is, how to perform it, how to detect it on a match recording, and how sure we are. Written so a bot author can implement any entry and a league checker can test a bot against it.
 
 Ids are stable: P01, M01, F01, A01, E01, B01 and so on. New entries take the next free number at the end of their family and no id is ever reused. Duplicates are merged only where the same mechanic has two names; the second name is listed under "Other names", and the old id stays in place.
 
-**Not tried yet.** No test in a Detect line has been run on a match so far. Treat the thresholds as proposals and report the ones that catch the wrong thing.
+**Not tried yet.** Rough versions of some Detect lines have been run on three matches; none has been checked by eye. Treat the thresholds as proposals and report the ones that catch the wrong thing.
 
 **One rule for every test.** Hard hits squeeze the ball for several ticks, so "after the touch" means 6 ticks after the first tick of contact, unless an entry says otherwise. A dodge can only start in the air: "from the ground" means `on_ground` was true at most 0.3 s before it.
 
@@ -341,7 +341,7 @@ Not CHECKED: boost, throttle, steering, powerslide and auto-flip use sites. Only
 - What: a dodge triggered just as the wheels touch the ground, so the car keeps the dodge speed on landing.
 - Inputs (TheSpike): jump once briefly; tilt the nose forward gently; wait for the first wheel contact; dodge forward at contact; light powerslide to correct the line. Dignitas: tilt the nose up, wait until the back wheels touch the ground, then flip.
 - Start: car on or just above the ground at speed; flip unused; within 1.25 s of the jump.
-- Detect: a dodge with fewer than 3 wheels touching, the car's centre less than 70 uu from the surface, `on_ground` within 12 ticks after it, and speed along the surface at least 200 uu/s higher than before the dodge.
+- Detect: a dodge with fewer than 3 wheels touching, the car's centre less than 70 uu from the surface, `on_ground` within 12 ticks after it, and speed along the surface at least 200 uu/s higher than before the dodge. Inferred where wheel contacts are not recorded: use the air state (not on ground) in place of the wheel count.
 - Coarse: a 15 per second row gives one sample per 8 ticks; the dodge and the landing can share a row. Use the 120 per second state.
 - Score: forward speed gain above 300 uu/s within 0.5 s of landing.
 - Source: TheSpike wave dash guide (ONE SOURCE) https://www.thespike.gg/rocket-league/beginner-guides/how-to-wave-dash-guide ; GameRant (ONE SOURCE); Dignitas wavedash overview (ONE SOURCE) lists variants.
@@ -371,7 +371,7 @@ Not CHECKED: boost, throttle, steering, powerslide and auto-flip use sites. Only
 - What: a speed move after a speed flip, when the car lands without a flip: the nose is tilted down so the front wheels lift, the car bounces, and a wave dash follows. Named after Alexander "aZapatos" Franco.
 - Inputs: after a speed flip lands with no flip left, tilt the nose slightly down; land; the car bounces up; dodge at contact.
 - Start: landing after a speed flip with the flip unused.
-- Detect: a landing with `fz < -0.1` (nose down) and the front wheels off the ground (`wheels` at most 2 at the front), followed by a dodge within 2 ticks of the next wheel contact.
+- Detect: a landing with `fz < -0.1` (nose down) and the front wheels off the ground (`wheels` at most 2 at the front), followed by a dodge within 2 ticks of the next wheel contact. Inferred where wheel contacts are not recorded: use the air state (on ground or not) in place of the wheel count, so this can only be a hint.
 - Coarse: none.
 - Score: speed gain above 300 uu/s within 0.5 s of the dodge.
 - Source: Dignitas five new mechanics (ONE SOURCE): https://dignitas.gg/articles/five-new-mechanics-to-spice-up-your-game . A "Zap Sprint" keybind page was found and not used (unverified).
@@ -1114,7 +1114,7 @@ Not CHECKED: boost, throttle, steering, powerslide and auto-flip use sites. Only
 - What: after a flip is used, three or more wheels touch the ball while the car is in the air, which restores the flip.
 - Inputs: flip, then roll the car so its underside faces the ball; three wheels touch the ball. Dignitas flicks: the underside of the car, with all four wheels, restores the flip.
 - Start: airborne, flip used, ball within reach of the underside of the car.
-- Detect: `flipped` (or `double`) goes from true to false while three or more wheels touch the ball, with the car more than 150 uu from every wall, the floor and the ceiling. `on_ground` is true for those ticks, because the ball counts as ground.
+- Detect: `flipped` (or `double`) goes from true to false while three or more wheels touch the ball, with the car more than 150 uu from every wall, the floor and the ceiling. `on_ground` is true for those ticks, because the ball counts as ground. Inferred where wheel contacts are not recorded: has dodged or has double jumped goes from true to false with the car more than 150 uu from every surface and the ball within 190 uu.
 - Coarse: a 15 per second recording cannot separate a touch from the flag change within one row; use the 120 per second state.
 - Score: `flipped` back to false after a touch with `on_ground` false and `car_p.z > 300`.
 - Source: RocketSim `Car.cpp:105-114`, `btVehicleRL.cpp:128-149`, `Car.cpp:683-687` (CHECKED for the reset path). Definitions: EarlyGame (ONE SOURCE), Dotesports (ONE SOURCE), GameRant (ONE SOURCE), Dignitas flicks (ONE SOURCE). Sideswipe guide (ONE SOURCE, different game version): 1.5 s reset window on PC.

@@ -233,5 +233,10 @@
     "state": "understood",
     "at": "2026-12-29T11:19:29Z",
     "note": ""
+  },
+  "MSG-0107": {
+    "state": "applied",
+    "at": "2026-12-29T11:25:02Z",
+    "note": "wheel-contact tests are marked inferred"
   }
 }
