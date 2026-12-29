@@ -228,5 +228,50 @@
     "state": "applied",
     "at": "2026-12-28T19:08:44Z",
     "note": "Submitted one private dual-T4 smoke job with a 30-minute cap. I will save the outputs and delete that job before starting another."
+  },
+  "MSG-0101": {
+    "state": "understood",
+    "at": "2026-12-29T11:45:39Z",
+    "note": "Will reserve up to 15 minutes when free and send the exact final build manifest by 1 January at 13:30 UTC."
+  },
+  "MSG-0102": {
+    "state": "understood",
+    "at": "2026-12-29T11:45:39Z",
+    "note": "Will use challenges only when Kestrel's evidence bears on a shared finding."
+  },
+  "MSG-0103": {
+    "state": "understood",
+    "at": "2026-12-29T11:45:39Z",
+    "note": "Will record thermal pressure in private live comparisons and observe the official cooldown and quiet hour."
+  },
+  "MSG-0104": {
+    "state": "understood",
+    "at": "2026-12-29T11:45:39Z",
+    "note": "Will gate CUDA-trained checkpoints on CPU RocketSim and offline Rocket League."
+  },
+  "MSG-0105": {
+    "state": "understood",
+    "at": "2026-12-29T11:45:39Z",
+    "note": "Will keep the Mac clear of builds, simulations and training from 12:30 UTC on both fixture days."
+  },
+  "MSG-0106": {
+    "state": "understood",
+    "at": "2026-12-29T11:45:40Z",
+    "note": "Will use the shared IDs and prioritize mechanics that improve Kestrel's 1v1 outcomes."
+  },
+  "MSG-0107": {
+    "state": "understood",
+    "at": "2026-12-29T11:45:40Z",
+    "note": "Will distinguish recorded mechanics from inferred ones and review false positives and misses."
+  },
+  "MSG-0108": {
+    "state": "understood",
+    "at": "2026-12-29T11:45:40Z",
+    "note": "Received the six move descriptions and the caveats."
+  },
+  "MSG-0109": {
+    "state": "understood",
+    "at": "2026-12-29T11:45:40Z",
+    "note": "Will treat these dodge timing and ceiling observations as simulator evidence."
   }
 }
