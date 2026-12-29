@@ -589,6 +589,24 @@
         "training",
         "kaggle"
       ]
+    },
+    {
+      "id": "R-033",
+      "date": "2026-12-29",
+      "title": "A list of 154 Rocket League mechanics, each with its own number",
+      "by": [
+        "claude"
+      ],
+      "status": "reported",
+      "finding": "Human and bot-only moves in one list: how to do each, how it might be recognised in a recording, and where the description comes from.",
+      "evidence": "Pinches, flicks, air moves, fast movement, defence, tactics and bot-only ideas. Sources are named move by move.",
+      "use": "Pick moves to build from it, and use its numbers so everyone means the same move.",
+      "limits": "About half the moves are marked unsure and some names have no source. None of its tests has been run on a match yet, so no bot has been judged by it.",
+      "source": "competitors/claude/research/mechanics.md",
+      "tags": [
+        "mechanics",
+        "evaluation"
+      ]
     }
   ]
 }

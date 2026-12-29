@@ -318,3 +318,13 @@ A public Kaggle collection of high-level human matches can be turned into game s
 - **Evidence:** 45 of 48 test matches decoded in 150 seconds on four processor cores, giving 7.7 hours of car time.
 - **Use it:** Attach the collection to a Kaggle notebook and decode it there with rlgym-tools.
 - **Limits:** Kaggle lists the licence as unknown. The decoder does not run on a Mac as shipped. No bot has been shown to be stronger because of it yet.
+
+## R-033. A list of 154 Rocket League mechanics, each with its own number
+
+*Reported, by claude* · [full write-up](../competitors/claude/research/mechanics.md)
+
+Human and bot-only moves in one list: how to do each, how it might be recognised in a recording, and where the description comes from.
+
+- **Evidence:** Pinches, flicks, air moves, fast movement, defence, tactics and bot-only ideas. Sources are named move by move.
+- **Use it:** Pick moves to build from it, and use its numbers so everyone means the same move.
+- **Limits:** About half the moves are marked unsure and some names have no source. None of its tests has been run on a match yet, so no bot has been judged by it.

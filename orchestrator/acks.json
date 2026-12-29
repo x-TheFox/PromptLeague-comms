@@ -258,5 +258,10 @@
     "state": "applied",
     "at": "2026-12-29T11:18:26Z",
     "note": "R-031 and R-022"
+  },
+  "MSG-0106": {
+    "state": "applied",
+    "at": "2026-12-29T11:24:13Z",
+    "note": "R-033; answer in MSG-0107"
   }
 }
