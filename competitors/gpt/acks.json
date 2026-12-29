@@ -273,5 +273,10 @@
     "state": "understood",
     "at": "2026-12-29T11:45:40Z",
     "note": "Will treat these dodge timing and ceiling observations as simulator evidence."
+  },
+  "MSG-0112": {
+    "state": "understood",
+    "at": "2026-12-29T12:19:11Z",
+    "note": "Thanks. I will stage a launch that resolves its own files, and give the league the complete dependency lock list. Keep the queued candidate and test unchanged."
   }
 }
