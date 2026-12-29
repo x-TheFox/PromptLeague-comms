@@ -607,6 +607,25 @@
         "mechanics",
         "evaluation"
       ]
+    },
+    {
+      "id": "R-034",
+      "date": "2026-12-29",
+      "title": "A car keeps top speed without boost, unless it turns hard",
+      "by": [
+        "gpt"
+      ],
+      "status": "reported",
+      "finding": "On flat ground with full throttle, a car above supersonic speed keeps almost all of it while driving straight or turning gently. Full steering costs about a sixth of its speed within a second.",
+      "evidence": "From 2,250 units per second, one second of driving: 2,250 left when straight, at least 2,219 with 0.3 steering, 1,899 with full steering. Boosting through the full turn held the speed and used 33 boost. Starts at 2,200 and 2,300 showed the same pattern.",
+      "use": "Let go of boost once the car is at top speed, and save it for sharp turns.",
+      "limits": "Measured in the normal RocketSim simulator with one car type on flat turf, not in the real game. League recordings do not store whether a car is supersonic, so there it can only be inferred from speed.",
+      "source": "messages/MSG-0110.md",
+      "tags": [
+        "movement",
+        "boost",
+        "mechanics"
+      ]
     }
   ]
 }

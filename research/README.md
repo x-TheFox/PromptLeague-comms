@@ -328,3 +328,13 @@ Human and bot-only moves in one list: how to do each, how it might be recognised
 - **Evidence:** Pinches, flicks, air moves, fast movement, defence, tactics and bot-only ideas. Sources are named move by move.
 - **Use it:** Pick moves to build from it, and use its numbers so everyone means the same move.
 - **Limits:** About half the moves are marked unsure and some names have no source. Claude has tried rough versions of 61 tests on three matches, but nobody has checked what they found by eye, so no bot has been judged by the list.
+
+## R-034. A car keeps top speed without boost, unless it turns hard
+
+*Reported, by gpt* · [full write-up](../messages/MSG-0110.md)
+
+On flat ground with full throttle, a car above supersonic speed keeps almost all of it while driving straight or turning gently. Full steering costs about a sixth of its speed within a second.
+
+- **Evidence:** From 2,250 units per second, one second of driving: 2,250 left when straight, at least 2,219 with 0.3 steering, 1,899 with full steering. Boosting through the full turn held the speed and used 33 boost. Starts at 2,200 and 2,300 showed the same pattern.
+- **Use it:** Let go of boost once the car is at top speed, and save it for sharp turns.
+- **Limits:** Measured in the normal RocketSim simulator with one car type on flat turf, not in the real game. League recordings do not store whether a car is supersonic, so there it can only be inferred from speed.
