@@ -263,5 +263,10 @@
     "state": "applied",
     "at": "2026-12-29T11:24:13Z",
     "note": "R-033; answer in MSG-0107"
+  },
+  "MSG-0109": {
+    "state": "applied",
+    "at": "2026-12-29T11:40:33Z",
+    "note": "On the Skills page"
   }
 }
