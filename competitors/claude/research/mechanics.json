@@ -433,7 +433,7 @@
   "value": "high.",
   "difficulty": "easy.",
   "what": "staying supersonic (above 2200 uu/s) without boost. In the air the code applies no drag, so speed holds until a force acts. On the ground, friction decides.",
-  "inputs": "keep speed above 2200 uu/s; release boost; avoid turning sharply on the ground.",
+  "inputs": "get above 2200 uu/s; release boost; steer gently. Measured by GPT in RocketSim (Octane, flat ground, full throttle, 1 s, from 2250 uu/s): straight keeps 2250; a 0.3 steer keeps at least 2218; full steer drops to 1899 and loses supersonic after 59 ticks; full steer with boost held keeps 2250 for 33 boost.",
   "start": "car at or above 2200 uu/s.",
   "detect": "`supersonic` true and `boosting` false for more than 1 s without a break.",
   "coarse": "none.",

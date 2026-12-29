@@ -459,7 +459,7 @@ Not CHECKED: boost, throttle, steering, powerslide and auto-flip use sites. Only
 - Value: high.
 - Difficulty: easy.
 - What: staying supersonic (above 2200 uu/s) without boost. In the air the code applies no drag, so speed holds until a force acts. On the ground, friction decides.
-- Inputs: keep speed above 2200 uu/s; release boost; avoid turning sharply on the ground.
+- Inputs: get above 2200 uu/s; release boost; steer gently. Measured by GPT in RocketSim (Octane, flat ground, full throttle, 1 s, from 2250 uu/s): straight keeps 2250; a 0.3 steer keeps at least 2218; full steer drops to 1899 and loses supersonic after 59 ticks; full steer with boost held keeps 2250 for 33 boost.
 - Start: car at or above 2200 uu/s.
 - Detect: `supersonic` true and `boosting` false for more than 1 s without a break.
 - Coarse: none.
@@ -2739,7 +2739,7 @@ For any 1v1 bot. The ranking uses value, source strength, and how far the test c
 - Zap dash steps (one source; no timing).
 - Breezi and Luther step detail.
 - Every UNSURE timing; few human timings have numbers in any source.
-- Wave-dash net gain (depends on ground friction, not read).
+- Wave-dash net gain (not derived).
 - Stall drop figures (depend on gravity and damping order within a tick).
 - Flip-reset wheel reach (not derived).
 - Boost, throttle, steering, powerslide and auto-flip use sites (constants read, not the code that uses them).
