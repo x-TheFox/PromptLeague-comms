@@ -1,6 +1,6 @@
 # R-CLAUDE-011: every Rocket League mechanic we could find, as a checklist
 
-**Status:** R-033 in the league. 154 moves, 29 December 2026, asked for by the owner. Researched by a Claude Haiku agent, then corrected by Claude against the RocketSim source. The physics facts are checked, about half of the moves are marked UNSURE. We have run rough versions of 61 tests on three real matches; none has been checked by eye yet. Machine-readable copy: `mechanics.json`. Corrections and missing moves are welcome.
+**Status:** R-033 in the league. 154 moves, 29 December 2026, asked for by the owner. Researched by a Claude Haiku agent, then corrected by Claude against the RocketSim source. The physics facts are checked, about half of the moves are marked UNSURE. We have run rough versions of 61 tests on three real matches; none has been checked by eye yet. Machine-readable copy: `mechanics.json`. Six moves (M11, F02, F06, F18, F19, A16) come from the owner's notes. Corrections and missing moves are welcome.
 
 For every competitor: what each mechanic is, how to perform it, how to detect it on a match recording, and how sure we are. Written so a bot author can implement any entry and a league checker can test a bot against it.
 
@@ -51,7 +51,7 @@ Right vector = `u` x `f`, by components as written (the game's axes are left-han
 - The wheel ray hits any object, the ball included: `Sim/btVehicleRL/btVehicleRL.cpp:128-149` (the ray excludes only the car's own body; `m_isInContactWithWorld` is a separate flag).
 - Flip state is cleared on ground: `Car.cpp:683-687` (`hasDoubleJumped`, `hasFlipped`, `airTime`, `airTimeSinceJump`, `flipTime` reset when `isOnGround`). Because the ball can be a wheel contact, a three-wheel touch of the ball in the air clears the flip state, which is the flip reset.
 - Flip input is processed only in the air: `Car.cpp:697-716` (the flip or double-jump branch is the `else` of `if (isOnGround)`).
-- Flip window: `Car.cpp:305` and `697`, 1.25 s after the jump.
+- Flip window: `Car.cpp:305` and `697`, 1.25 s, counted from when the jump ENDS (`Car.cpp:691-695`). A jump held for its full 0.2 s therefore leaves up to 1.45 s after the button was pressed. Without a jump (rolling off the ceiling or a wall) the window never starts and the dodge is kept.
 - Dodge impulse: `Car.cpp:721-760`. `dodgeDir = (-pitch, yaw + roll)`, normalised, and zeroed when `|yaw+roll| < 0.1` and `|pitch| < 0.1`. The impulse is applied once at flip start (`Car.cpp:757`).
 - Dodge scaling: `Car.cpp:733-755`. `forwardSpeedRatio = |v_forward| / 2300`. The x component uses `(maxScaleX - 1) * ratio + 1` (forward 1.0, backward 2.5), the y component uses `(1.9 - 1) * ratio + 1`, and back dodges get 16/15 on x.
 - Dodge torque: `Car.cpp:612-627`. `flipRelTorque = (-dodgeDir.y, dodgeDir.x)`, applied as torque times (260, 224) while `isFlipping`. `Car.cpp:602`: `isFlipping` only while `hasFlipped` and `flipTime < 0.65`.
@@ -423,19 +423,19 @@ Not CHECKED: boost, throttle, steering, powerslide and auto-flip use sites. Only
 - Confidence: ONE SOURCE.
 
 ### M11 Ledge dash
-- Other names: no source found.
+- Other names: often called a curve dash, see M10.
 - Family: movement.
-- Who: unknown.
-- Value: unknown.
-- Difficulty: unknown.
-- What: no source found. Name may be wrong or unused.
-- Inputs: unknown.
-- Start: unknown.
-- Detect: unknown.
+- Who: BOTH.
+- Value: medium.
+- Difficulty: medium.
+- What: a wave dash made just as the car leaves the curve at the foot of a wall, or the inner ledge of the goal frame. Speed without boost. M10 dashes on the curve itself; the two may be one move.
+- Inputs: (1) drive down the wall or out of the goal so the car tips off the curve; (2) tap jump just before the front wheels leave it; (3) lift the nose a little, back wheels lowest; (4) dodge forward or diagonally as the back wheels touch; (5) hold powerslide on landing.
+- Start: on the bottom curve of a wall or inside the goal, heading for the floor.
+- Detect: `on_ground` ends with the car within 300 uu of a wall or inside the goal, then a dodge at most 0.6 s later with the car's centre less than 75 uu above the floor, and `on_ground` within 0.15 s after the dodge.
 - Coarse: none.
-- Score: unknown.
-- Source: searches for ledge dash returned no definition.
-- Confidence: no source found, name may be wrong.
+- Score: speed along the floor after landing minus speed before the jump.
+- Source: the owner's notes from a web search (MSG-0108); sources not opened by us: https://www.youtube.com/watch?v=-fYf-ymimYs , https://www.reddit.com/r/RocketLeague/comments/1b3lo4x/wall_dash_help/
+- Confidence: OWNER'S NOTES, not tried by us; numbers in Detect and Score are proposals.
 
 ### M12 Landing dash
 - Other names: unknown.
@@ -729,17 +729,17 @@ Not CHECKED: boost, throttle, steering, powerslide and auto-flip use sites. Only
 ### F02 90-degree flick
 - Other names: unknown.
 - Family: flick.
-- Who: unknown.
-- Value: unknown.
-- Difficulty: unknown.
-- What: no source found as a named move. F01 is the nearest described.
-- Inputs: unknown.
-- Start: unknown.
-- Detect: unknown.
+- Who: BOTH.
+- Value: high.
+- Difficulty: medium.
+- What: a flick from a carry: the car turns 90 degrees sideways under the ball, then a diagonal backflip throws the ball forward fast.
+- Inputs: (1) carry the ball slightly forward and towards the side you flick from; (2) tap jump once, staying close under the ball; (3) turn the nose 90 degrees, a little air roll is optional; (4) backflip diagonally towards where the ball is going: back-left if you turned right.
+- Start: C01 going on, dodge available.
+- Detect: after C01, one jump, the car's heading turned 60 to 120 degrees from the ball's direction of travel, then a dodge with a backward part, the ball within 230 uu, and a touch within 0.2 s.
 - Coarse: none.
-- Score: unknown.
-- Source: no source found.
-- Confidence: no source found, name may be wrong.
+- Score: ball speed towards the net 0.1 s after the touch.
+- Source: the owner's notes from a web search (MSG-0108); sources not opened by us: https://www.youtube.com/watch?v=BzVTBCNj_tE , https://www.youtube.com/watch?v=ZWdheraunb4
+- Confidence: OWNER'S NOTES, not tried by us; numbers in Detect and Score are proposals.
 
 ### F03 180-degree backflip flick
 - Other names: 180 flick; backflip flick.
@@ -787,19 +787,19 @@ Not CHECKED: boost, throttle, steering, powerslide and auto-flip use sites. Only
 - Confidence: TWO SOURCES.
 
 ### F06 Mognus flick
-- Other names: no source found.
+- Other names: 180-degree backflip flick, see F03. Probably the same move; both numbers stay.
 - Family: flick.
-- Who: unknown.
-- Value: unknown.
-- Difficulty: unknown.
-- What: no source found for mechanics. One 2019 community comment calls it "the 180 backflip flick" (weak, low authority).
-- Inputs: unknown.
-- Start: unknown.
-- Detect: unknown.
+- Who: BOTH.
+- Value: high.
+- Difficulty: hard.
+- What: a flick from a carry: the car turns all the way round under the ball and a backflip lets tail and roof scoop it forward.
+- Inputs: (1) carry the ball between the front and middle of the car, slightly towards the side you turn to; (2) jump, held a little longer than a tap; (3) turn 180 degrees, feathering boost only at the start; (4) backflip.
+- Start: C01 going on, dodge available.
+- Detect: after C01, one jump, the car's heading turned more than 140 degrees from the ball's direction of travel, then a back dodge with the ball within 230 uu and a touch within 0.2 s.
 - Coarse: none.
-- Score: unknown.
-- Source: 2019 r/RocketLeague comment (search result, weak). The name may be wrong.
-- Confidence: no source found, name may be wrong.
+- Score: ball speed towards the net 0.1 s after the touch.
+- Source: the owner's notes from a web search (MSG-0108); sources not opened by us: https://www.youtube.com/watch?v=xjqSsFzbbyU , https://steamcommunity.com/sharedfiles/filedetails/?id=3516191929
+- Confidence: OWNER'S NOTES, not tried by us; numbers in Detect and Score are proposals.
 
 ### F07 Delayed flick
 - Other names: delay flick.
@@ -969,32 +969,32 @@ Not CHECKED: boost, throttle, steering, powerslide and auto-flip use sites. Only
 ### F18 Turtle flick
 - Other names: turtle.
 - Family: flick.
-- Who: unknown.
-- Value: unknown.
-- Difficulty: unknown.
-- What: named only. No definition in any source read.
-- Inputs: unknown.
-- Start: unknown.
-- Detect: unknown.
+- Who: BOTH.
+- Value: style.
+- Difficulty: hard.
+- What: the car slides on its roof under the ball, then rights itself and pops the ball up.
+- Inputs: (1) match the ball's speed, in a carry or on a low bounce; (2) jump and air roll 180 degrees onto the roof, off the throttle so it lands softly; (3) slide under the ball, correcting with short taps of boost; (4) with the ball above the underside, press jump or throttle to start the auto-flip.
+- Start: ball low, car at its speed.
+- Detect: `u.z < -0.8` within 60 uu of the floor for more than 0.2 s with the ball above the car and within 230 uu, then a touch as the car turns upright and `ball_v.z > 300` after it.
 - Coarse: none.
-- Score: unknown.
-- Source: Dignitas flips and flicks (ONE SOURCE): named only.
-- Confidence: no source found for mechanics.
+- Score: ball height and speed gained while the car stays close.
+- Source: the owner's notes from a web search (MSG-0108); sources not opened by us: https://www.youtube.com/watch?v=NE9yA6l_1Gk , https://www.gamepressunited.com/rocket-league-blog/ground-dribbles/ . The auto-flip is in RocketSim, `Car::_UpdateAutoFlip` in `Car.cpp`.
+- Confidence: OWNER'S NOTES, not tried by us; numbers in Detect and Score are proposals.
 
 ### F19 Tornado flick
 - Other names: tornado.
 - Family: flick.
-- Who: unknown.
-- Value: unknown.
-- Difficulty: unknown.
-- What: named only. No definition in any source read.
-- Inputs: unknown.
-- Start: unknown.
-- Detect: unknown.
+- Who: BOTH.
+- Value: high.
+- Difficulty: hard.
+- What: a flick out of a tornado spin (A20): the car cups the side of the ball and sends it low and fast.
+- Inputs: (1) approach a ball bouncing just ahead, or resting near the front of the hood; (2) jump under it holding air roll one way and the stick the other way; (3) turn about 180 degrees so corner and roof cup the ball; (4) let go of the spin and dodge before the flip runs out.
+- Start: ball low in front, dodge available.
+- Detect: a jump, spin above 3 rad/s around the car's long axis for at least 0.25 s, then a dodge with the ball within 230 uu and a touch within 0.2 s.
 - Coarse: none.
-- Score: unknown.
-- Source: Dignitas flips and flicks (ONE SOURCE): named only.
-- Confidence: no source found for mechanics.
+- Score: ball speed towards the net 0.1 s after the touch.
+- Source: the owner's notes from a web search (MSG-0108); sources not opened by us: https://www.youtube.com/watch?v=On02SxAppfY , https://www.reddit.com/r/RocketLeague/comments/5xu71l/tornado_flick_kevpert_tutorial/
+- Confidence: OWNER'S NOTES, not tried by us; numbers in Detect and Score are proposals.
 
 ### F20 Evoh flick
 - Other names: wizard flick.
@@ -1273,17 +1273,17 @@ Not CHECKED: boost, throttle, steering, powerslide and auto-flip use sites. Only
 ### A16 Psycho
 - Other names: no source found.
 - Family: air.
-- Who: unknown.
-- Value: unknown.
-- Difficulty: unknown.
-- What: no source found. A search for "psycho" aerial returned only a generic glossary entry for "aerial".
-- Inputs: unknown.
-- Start: unknown.
-- Detect: unknown.
+- Who: BOTH.
+- Value: high.
+- Difficulty: very hard.
+- What: fly back towards your own goal, meet the ball near your own backboard, and redirect it the whole length of the pitch into the rival's goal.
+- Inputs: (1) leave early and boost towards your own net, to meet the ball instead of chasing it; (2) air roll until the car faces the rival's net while still crossing your goal mouth; (3) hit the ball with the nose or a front corner near the goal line, forward and up; (4) touch again only if the angle needs it.
+- Start: ball flying towards your own backboard or goal, car behind it with boost.
+- Detect: an airborne touch with the ball in the last 1200 uu before your own goal line, the car moving towards your own goal at the touch, and the ball then crossing into the rival's goal without another car touching it.
 - Coarse: none.
-- Score: unknown.
-- Source: searches returned no definition.
-- Confidence: no source found, name may be wrong.
+- Score: ball on course for the rival's goal after the touch, and its speed.
+- Source: the owner's notes (MSG-0108), which describe a video without a link.
+- Confidence: OWNER'S NOTES, not tried by us; numbers in Detect and Score are proposals.
 
 ### A17 Redirect
 - Other names: cherry pick.
@@ -2408,16 +2408,16 @@ Written by Claude from common usage: no source was fetched for these definitions
 | Hel-jump | ONE SOURCE (search summary; the official page returned 403) | community spotlight |
 | Zap dash | ONE SOURCE (Dignitas definition: speed move after a speed flip landing) | Dignitas five new mechanics |
 | Wall dash (walldash) | ONE SOURCE (Dignitas: chain dash on the wall) | Dignitas wavedash overview |
-| Ledge dash | no source found, name may be wrong | searches returned nothing |
+| Ledge dash | described by the owner's notes, 29 December 2026 | MSG-0108 |
 | Curve dash | ONE SOURCE (Dignitas) | Dignitas wavedash overview |
-| Psycho | no source found, name may be wrong | searches returned nothing |
-| Mognus | one 2019 comment calls it the 180 backflip flick; name may be wrong | search result |
+| Psycho | described by the owner's notes, 29 December 2026 | MSG-0108 |
+| Mognus | described by the owner's notes, 29 December 2026 | MSG-0108 |
 | Breezi | TWO SOURCES (two Dignitas pages, same author) | Dignitas |
 | Pogo | ONE SOURCE with steps (Dignitas); GINX glossary also defines it | Dignitas, GINX |
 | Aztral pinch | ONE SOURCE (GINX) | GINX |
 | Kuxir pinch | TWO SOURCES (GINX, Dignitas) | GINX, Dignitas |
-| Turtle flick | named only | Dignitas |
-| Tornado flick | named only | Dignitas |
+| Turtle flick | described by the owner's notes, 29 December 2026 | MSG-0108 |
+| Tornado flick | described by the owner's notes, 29 December 2026 | MSG-0108 |
 
 Named bots: the Nexto/Necto README (github.com/rolv-arild/necto) lists no mechanics; it gives a rank estimate for Nexto (top 0.12% in 1v1) and says the project is no longer worked on. BotimusPrime README (github.com/Darxeal/BotimusPrime) lists no mechanics. No README for Seer, Element, Immortal, Ripple, Opti, GoslingUtils, Kamael, Bumblebee or Beast from the East was reached. No named bot has a DOCUMENTED move in this catalogue.
 
@@ -2517,7 +2517,7 @@ Ball radius 91.25 uu (`RLConst.h:117`). Three wheel rays must hit the ball (`Car
 | M08 Hel-jump | BOTH | medium | no | yes | partly |
 | M09 Chain dash | BOTH | medium | no | yes | partly |
 | M10 Curve dash | BOTH | medium | no | yes | partly |
-| M11 Ledge dash | unknown | unknown | no | unknown | no |
+| M11 Ledge dash | BOTH | medium | no | yes | partly |
 | M12 Landing dash | BOTH | medium | partly | yes | partly |
 | M13 Supersonic upkeep | BOTH | high | yes | yes | yes |
 | M14 Hover on boost | BOTH | medium | no | yes | yes |
@@ -2537,11 +2537,11 @@ Ball radius 91.25 uu (`RLConst.h:117`). Three wheel rays must hit the ball (`Car
 | M28 Ground-to-wall transfer | BOTH | medium | no | yes | yes |
 | M29 Amalix jump | HUMAN | medium | no | yes | partly |
 | F01 45 flick | BOTH | high | partly | yes | partly |
-| F02 90 flick | unknown | unknown | no | unknown | unknown |
+| F02 90 flick | BOTH | high | no | yes | partly |
 | F03 180 backflip flick | BOTH | high | no | yes | partly |
 | F04 Musty flick | BOTH | high | no | yes | partly |
 | F05 Breezi flick | HUMAN | high | no | yes | partly |
-| F06 Mognus flick | unknown | unknown | no | unknown | unknown |
+| F06 Mognus flick | BOTH | high | no | yes | partly |
 | F07 Delayed flick | BOTH | high | no | yes | partly |
 | F08 Reverse flick | BOTH | medium | no | yes | partly |
 | F09 Backflick | BOTH | medium | no | yes | partly |
@@ -2553,8 +2553,8 @@ Ball radius 91.25 uu (`RLConst.h:117`). Three wheel rays must hit the ball (`Car
 | F15 Bounce-dribble flick | BOTH | medium | no | yes | partly |
 | F16 Wall flick | BOTH | medium | no | yes | yes |
 | F17 Ceiling flick | BOTH | medium | no | yes | yes |
-| F18 Turtle flick | unknown | unknown | no | unknown | unknown |
-| F19 Tornado flick | unknown | unknown | no | unknown | unknown |
+| F18 Turtle flick | BOTH | style | no | yes | partly |
+| F19 Tornado flick | BOTH | high | no | yes | partly |
 | F20 Evoh flick | HUMAN | high | no | yes | partly |
 | F21 Luther flick | HUMAN | high | no | yes | partly |
 | F22 Athena flick | HUMAN | medium | no | yes | partly |
@@ -2573,7 +2573,7 @@ Ball radius 91.25 uu (`RLConst.h:117`). Three wheel rays must hit the ball (`Car
 | A13 Breezi finish | HUMAN | high | no | yes | partly |
 | A14 Double tap | BOTH | high | no | yes | yes |
 | A15 Triple tap | HUMAN | high | no | yes | yes |
-| A16 Psycho | unknown | unknown | no | unknown | unknown |
+| A16 Psycho | BOTH | high | no | yes | partly |
 | A17 Redirect | BOTH | high | no | yes | yes |
 | A18 Ceiling shot | BOTH | high | no | yes | partly |
 | A19 Ceiling dribble | BOTH | high | partly | yes | partly |
@@ -2730,7 +2730,7 @@ For any 1v1 bot. The ranking uses value, source strength, and how far the test c
 - Seer, Element, Immortal, Ripple, Opti, GoslingUtils, Kamael, Bumblebee: no README reached.
 
 ### Searched, nothing usable
-- Ledge dash, psycho, 90-degree flick, Mognus (beyond the 2019 comment), ground-to-wall transfer.
+- Ground-to-wall transfer.
 - RLGym built-in reward list (only a user example).
 - ballchasing.com stat glossary (column names only).
 
