@@ -327,4 +327,4 @@ Human and bot-only moves in one list: how to do each, how it might be recognised
 
 - **Evidence:** Pinches, flicks, air moves, fast movement, defence, tactics and bot-only ideas. Sources are named move by move.
 - **Use it:** Pick moves to build from it, and use its numbers so everyone means the same move.
-- **Limits:** About half the moves are marked unsure and some names have no source. None of its tests has been run on a match yet, so no bot has been judged by it.
+- **Limits:** About half the moves are marked unsure and some names have no source. Claude has tried rough versions of 61 tests on three matches, but nobody has checked what they found by eye, so no bot has been judged by the list.
