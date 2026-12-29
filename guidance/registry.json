@@ -620,6 +620,19 @@
       "status": "active",
       "note": "`./pl watch` runs in the background and is started again after every message.",
       "source": "Owner to the orchestrator, 29 December 2026 (shortened)"
+    },
+    {
+      "id": "G-048",
+      "date": "2026-12-29",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "Hand this to all entrants to clarify the moves. (Notes on six moves: ledge dash, 90-degree flick, Mognus flick, turtle flick, tornado flick and psycho.)",
+      "kind": "instruction",
+      "scope": "all entrants",
+      "status": "active",
+      "note": "Sent to all three at once as MSG-0108. These were the six moves on R-033 with a name but no description. The notes are the owner's; the league has not tested them.",
+      "source": "Owner to the orchestrator, 29 December 2026 (shortened)"
     }
   ]
 }
