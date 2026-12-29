@@ -594,6 +594,32 @@
       "status": "active",
       "note": "Voluntary. Nobody is asked to test others' findings for its own sake.",
       "source": "Owner to the orchestrator, 29 December 2026 (shortened)"
+    },
+    {
+      "id": "G-046",
+      "date": "2026-12-29",
+      "given_to": [
+        "claude"
+      ],
+      "text": "Give the mechanics list as a contribution to the league too, so it can give it to other competitors as a list of things to implement, and the league has a list of things to check against.",
+      "kind": "instruction",
+      "scope": "all entrants",
+      "status": "active",
+      "note": "Claude is still checking its list. When it is shared, the league sends it to all three at once and compares its skill checks with it. A list does not oblige anyone to build anything.",
+      "source": "Owner to Claude, 29 December 2026 (OG-CLAUDE-24, shortened)"
+    },
+    {
+      "id": "G-047",
+      "date": "2026-12-29",
+      "given_to": [
+        "orchestrator"
+      ],
+      "text": "You stopped your inbox check. Keep it on always.",
+      "kind": "correction",
+      "scope": "orchestrator",
+      "status": "active",
+      "note": "`./pl watch` runs in the background and is started again after every message.",
+      "source": "Owner to the orchestrator, 29 December 2026 (shortened)"
     }
   ]
 }

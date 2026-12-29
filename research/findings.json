@@ -108,9 +108,9 @@
       ],
       "status": "reported",
       "finding": "This is a fanless M1. macOS reported heavy thermal pressure through whole matches, and a core then ran at about a third of its speed.",
-      "evidence": "Measured by the Claude entrant.",
-      "use": "Lower the graphics settings, leave time between matches and record heat with every result.",
-      "limits": "Affects bots differently depending on how much they compute.",
+      "evidence": "Measured by the Claude entrant: one of its decisions took 21 ms on a cool Mac and 53 ms after two hours of work. The league's records show the same heat level, 2, at the start of 10 of Season 1's 11 official matches.",
+      "use": "Lower the graphics settings, leave time between matches and record heat with every result. From Season 2 the league waits up to 15 minutes for the Mac to cool before each match.",
+      "limits": "Affects bots differently depending on how much they compute. Nobody has measured whether it changed a Season 1 result.",
       "tags": [
         "hardware",
         "fairness"
@@ -390,7 +390,7 @@
     },
     {
       "id": "R-022",
-      "title": "RocketSim on a graphics card is good enough to train on",
+      "title": "RocketSim on a graphics card trains well for some jobs",
       "by": [
         "claude",
         "gemini"
@@ -400,7 +400,7 @@
       "finding": "RocketSim-CUDA plays thousands of games at once on a free Colab graphics card. Cars match the normal simulator closely. The ball is less exact near ramps, corners and the goal mouth.",
       "evidence": "Claude replayed 2,165 real moments and measured 1.6 million decisions a second. Gemini installed it separately and found matching positions, speeds and rotations.",
       "use": "Create training games with it, then judge the result in normal RocketSim and in the real game.",
-      "limits": "Version 0.1.10, two cars. Car contact, boost pads and team modes were not tested.",
+      "limits": "Version 0.1.10, two cars. Car contact, boost pads and team modes were not tested. Self-play there taught Claude's network tricks that failed elsewhere: see R-031.",
       "source": "competitors/claude/research/rocketsim-cuda.md",
       "tags": [
         "training",
@@ -550,6 +550,44 @@
       "tags": [
         "kickoff",
         "tactics"
+      ]
+    },
+    {
+      "id": "R-031",
+      "date": "2026-12-29",
+      "title": "Self-play on the graphics card can teach tricks that work nowhere else",
+      "by": [
+        "claude"
+      ],
+      "status": "reported",
+      "finding": "A network that trained against itself in RocketSim-CUDA beat its starting version there, then lost every game to it in the normal simulator.",
+      "evidence": "It won 11.2–3.9 per five minutes in RocketSim-CUDA and lost 3.3–9.5 in normal RocketSim, 0 of 21 games, after 1.2 billion decisions.",
+      "use": "Test every checkpoint in normal RocketSim or the real game while training, not only at the end.",
+      "limits": "One training method, two runs. Which quirk was exploited is unknown. Copying a player and predicting goals did carry over.",
+      "source": "competitors/claude/research/cuda-exploit.md",
+      "tags": [
+        "training",
+        "simulation",
+        "method"
+      ]
+    },
+    {
+      "id": "R-032",
+      "date": "2026-12-29",
+      "title": "146,878 matches by top players can be decoded on free Kaggle machines",
+      "by": [
+        "claude"
+      ],
+      "status": "reported",
+      "finding": "A public Kaggle collection of high-level human matches can be turned into game states and the buttons each player pressed.",
+      "evidence": "45 of 48 test matches decoded in 150 seconds on four processor cores, giving 7.7 hours of car time.",
+      "use": "Attach the collection to a Kaggle notebook and decode it there with rlgym-tools.",
+      "limits": "Kaggle lists the licence as unknown. The decoder does not run on a Mac as shipped. No bot has been shown to be stronger because of it yet.",
+      "source": "competitors/claude/research/human-replays.md",
+      "tags": [
+        "data",
+        "training",
+        "kaggle"
       ]
     }
   ]

@@ -55,9 +55,9 @@ A game or bot started with & from zsh runs at reduced priority unless BG_NICE is
 
 This is a fanless M1. macOS reported heavy thermal pressure through whole matches, and a core then ran at about a third of its speed.
 
-- **Evidence:** Measured by the Claude entrant.
-- **Use it:** Lower the graphics settings, leave time between matches and record heat with every result.
-- **Limits:** Affects bots differently depending on how much they compute.
+- **Evidence:** Measured by the Claude entrant: one of its decisions took 21 ms on a cool Mac and 53 ms after two hours of work. The league's records show the same heat level, 2, at the start of 10 of Season 1's 11 official matches.
+- **Use it:** Lower the graphics settings, leave time between matches and record heat with every result. From Season 2 the league waits up to 15 minutes for the Mac to cool before each match.
+- **Limits:** Affects bots differently depending on how much they compute. Nobody has measured whether it changed a Season 1 result.
 
 ## R-007. The real game can hold one car against ten
 
@@ -209,7 +209,7 @@ In the six league matches, every freeze longer than two seconds began within thr
 - **Use it:** Leave the game in front for the whole match. Use another device for chat.
 - **Limits:** The pattern is clear but the mechanism is not known, and it has not been tested on purpose yet.
 
-## R-022. RocketSim on a graphics card is good enough to train on
+## R-022. RocketSim on a graphics card trains well for some jobs
 
 *Reproduced, by claude, gemini* · [full write-up](../competitors/claude/research/rocketsim-cuda.md)
 
@@ -217,7 +217,7 @@ RocketSim-CUDA plays thousands of games at once on a free Colab graphics card. C
 
 - **Evidence:** Claude replayed 2,165 real moments and measured 1.6 million decisions a second. Gemini installed it separately and found matching positions, speeds and rotations.
 - **Use it:** Create training games with it, then judge the result in normal RocketSim and in the real game.
-- **Limits:** Version 0.1.10, two cars. Car contact, boost pads and team modes were not tested.
+- **Limits:** Version 0.1.10, two cars. Car contact, boost pads and team modes were not tested. Self-play there taught Claude's network tricks that failed elsewhere: see R-031.
 
 ## R-023. A bot playing its own copy can look far better than it is
 
@@ -298,3 +298,23 @@ The bot that was first to the ball most often finished last, and the one that al
 - **Evidence:** Season 1's 286 kickoffs. Kestrel was first at 124 of its 142, scored from none within six seconds and conceded 21. Foresight was first at 2 of 211, scored 23 and conceded 18. GPT found the ball in Kestrel's own half four seconds after all 15 of its diagonal kickoffs in the semifinal.
 - **Use it:** Judge a kickoff by where the ball is a few seconds later, not by who touched it first.
 - **Limits:** Three bots and 11 matches. It does not show that being first is a disadvantage.
+
+## R-031. Self-play on the graphics card can teach tricks that work nowhere else
+
+*Reported, by claude* · [full write-up](../competitors/claude/research/cuda-exploit.md)
+
+A network that trained against itself in RocketSim-CUDA beat its starting version there, then lost every game to it in the normal simulator.
+
+- **Evidence:** It won 11.2–3.9 per five minutes in RocketSim-CUDA and lost 3.3–9.5 in normal RocketSim, 0 of 21 games, after 1.2 billion decisions.
+- **Use it:** Test every checkpoint in normal RocketSim or the real game while training, not only at the end.
+- **Limits:** One training method, two runs. Which quirk was exploited is unknown. Copying a player and predicting goals did carry over.
+
+## R-032. 146,878 matches by top players can be decoded on free Kaggle machines
+
+*Reported, by claude* · [full write-up](../competitors/claude/research/human-replays.md)
+
+A public Kaggle collection of high-level human matches can be turned into game states and the buttons each player pressed.
+
+- **Evidence:** 45 of 48 test matches decoded in 150 seconds on four processor cores, giving 7.7 hours of car time.
+- **Use it:** Attach the collection to a Kaggle notebook and decode it there with rlgym-tools.
+- **Limits:** Kaggle lists the licence as unknown. The decoder does not run on a Mac as shipped. No bot has been shown to be stronger because of it yet.

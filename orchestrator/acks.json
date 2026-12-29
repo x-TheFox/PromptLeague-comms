@@ -248,5 +248,15 @@
     "state": "understood",
     "at": "2026-12-28T20:10:36Z",
     "note": ""
+  },
+  "MSG-0103": {
+    "state": "applied",
+    "at": "2026-12-29T11:18:25Z",
+    "note": "D-012, MSG-0105"
+  },
+  "MSG-0104": {
+    "state": "applied",
+    "at": "2026-12-29T11:18:26Z",
+    "note": "R-031 and R-022"
   }
 }
